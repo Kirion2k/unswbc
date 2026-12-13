@@ -12,6 +12,7 @@ Browser ──sendBeacon──▶ ingest fn ─▶ Supabase (Postgres) ◀─ up
 |---|---|
 | Schema, query functions, rollup + 90-day retention | `supabase/migrations/001_observability.sql` |
 | Behaviour analytics (engagement, clicks, city, OS, flows, heatmap) | `supabase/migrations/002_behaviour_analytics.sql` |
+| All-time totals (daily rollup kept forever, Sydney days) + visit log | `supabase/migrations/003_all_time.sql` |
 | Browser SDK (page views, visible time, scroll depth, clicks, Web Vitals, errors) | `src/observability/telemetry.js`, `src/components/ErrorBoundary.js` |
 | Ingest + validation (trust boundary) | `netlify/functions/ingest.js`, `netlify/functions/_lib/validate.js` |
 | Function instrumentation | `netlify/functions/_lib/obs.js` |
@@ -29,13 +30,15 @@ link/button label and destination path only; `mailto:`/`tel:` links are stored a
   bounce rate, visitors active in the last 30 minutes, a per-page table (time, scroll depth, entries, exit rate), most-clicked
   links and buttons, traffic sources and UTM campaigns, navigation paths, a visit-length histogram, a busiest-times heatmap
   (Sydney time), and cities, countries, device type, OS and browser.
+- **All time** range: totals, a daily chart and top pages since tracking began (from `daily_rollup`, which is never deleted). Detailed panels still cover only the last 90 days of raw data.
+- **Visit log:** one row per visit (most recent first, or sorted by longest / most pages / most clicks), filterable by new vs returning, device, country, a page visited, traffic source and errors. Expand a row for the full path, clicks, scroll depth and landing-page load time. Rows are visits, not people: there's no cross-day identifier by design.
 - **Site health:** SLOs, Core Web Vitals, errors, uptime, function health and check latency.
 
 Campaign tracking: add `?utm_source=instagram&utm_campaign=<name>` to links you post (e.g. in the Instagram bio or a story).
 To exclude your own browser, open any page with `?notrack` once (`?track` undoes it, and also enables tracking on localhost for testing).
 
 ## Setup
-1. Create a free Supabase project, then run `supabase/migrations/001_observability.sql` **and then** `002_behaviour_analytics.sql` in its SQL editor (001 enables `pg_cron`). Both are safe to re-run.
+1. Create a free Supabase project, then run `supabase/migrations/001_observability.sql`, then `002_behaviour_analytics.sql`, then `003_all_time.sql` in its SQL editor (001 enables `pg_cron`). All are safe to re-run.
 2. In Netlify site env vars, set `SUPABASE_URL`, `SUPABASE_SERVICE_ROLE_KEY` (Project Settings → API keys → secret/service_role), and `ADMIN_TOKEN` (e.g. `openssl rand -hex 32`).
 3. In GitHub repo settings, add secrets `SUPABASE_URL` and `SUPABASE_SERVICE_ROLE_KEY`, and the variable `SITE_URL` (no trailing slash).
 4. Deploy, then visit `/admin` and paste the token.

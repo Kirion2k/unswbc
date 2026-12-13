@@ -1,10 +1,11 @@
 // Private analytics + observability dashboard. Data comes from netlify/functions/stats.js (ADMIN_TOKEN-gated).
-import React, { useCallback, useEffect, useState } from 'react';
+import React, { useCallback, useEffect, useRef, useState } from 'react';
 import {
-  Alert, Box, Button, Card, CardContent, Chip, CircularProgress, Container, Grid, Stack, Tab, Table, TableBody,
+  Alert, Box, Button, Card, CardContent, Chip, CircularProgress, Container, Grid, IconButton, MenuItem, Stack, Tab, Table, TableBody,
   TableCell, TableHead, TableRow, Tabs, TextField, ToggleButton, ToggleButtonGroup, Tooltip, Typography, useMediaQuery,
 } from '@mui/material';
 import { alpha } from '@mui/material/styles';
+import { KeyboardArrowDown, KeyboardArrowUp } from '@mui/icons-material';
 import { BarChart } from '@mui/x-charts/BarChart';
 import { LineChart } from '@mui/x-charts/LineChart';
 
@@ -12,7 +13,9 @@ const RANGES = [
   { hours: 24, label: '24h' },
   { hours: 168, label: '7d' },
   { hours: 672, label: '28d' },
+  { hours: 2160, label: 'All time' }, // detailed panels max out at raw retention (90 days)
 ];
+const ALL_TIME = 2160;
 
 // [good, poor] thresholds from web.dev; between them = needs improvement.
 const VITAL_THRESHOLDS = { LCP: [2500, 4000], INP: [200, 500], CLS: [0.1, 0.25], FCP: [1800, 3000], TTFB: [800, 1800] };
@@ -33,6 +36,7 @@ const DAYS = ['Mon', 'Tue', 'Wed', 'Thu', 'Fri', 'Sat', 'Sun'];
 const pct = (x, digits = 1) => (x == null ? '—' : `${(x * 100).toFixed(digits)}%`);
 const fmtVital = (name, v) => (v == null ? '—' : name === 'CLS' ? v.toFixed(3) : `${Math.round(v)} ms`);
 const fmtTime = (iso) => new Date(iso).toLocaleString();
+const fmtDay = (d) => (d ? new Date(`${d}T00:00:00`).toLocaleDateString(undefined, { day: 'numeric', month: 'short', year: 'numeric' }) : '—');
 function fmtDuration(s) {
   if (s == null) return '—';
   const r = Math.round(s);
@@ -177,10 +181,65 @@ function Login({ onSubmit, error }) {
   );
 }
 
+// Daily series with zero-filled gaps, so days without visits don't get drawn as a straight line.
+function fillDays(rows) {
+  if (!rows.length) return [];
+  const by = Object.fromEntries(rows.map((r) => [r.day, r]));
+  const out = [];
+  const end = new Date(`${rows[rows.length - 1].day}T00:00:00`);
+  for (let d = new Date(`${rows[0].day}T00:00:00`); d <= end; d.setDate(d.getDate() + 1)) {
+    const key = `${d.getFullYear()}-${String(d.getMonth() + 1).padStart(2, '0')}-${String(d.getDate()).padStart(2, '0')}`;
+    out.push({ date: new Date(d), views: by[key]?.views ?? 0, visitors: by[key]?.visitors ?? 0 });
+  }
+  return out;
+}
+
+function AllTime({ data, reducedMotion }) {
+  const a = data.alltime[0] || {};
+  const daily = fillDays(data.alltimeDaily);
+  return (
+    <>
+      <Grid item xs={12}>
+        <Alert severity="info">
+          Totals, the daily chart and all-time top pages go back to when tracking started. Everything else below covers the
+          last 90 days, because detailed visit data is deleted after that.
+        </Alert>
+      </Grid>
+      <Grid item xs={6} md={3}><Stat label="Tracking since" value={fmtDay(a.first_day)} hint={a.days ? `${a.days} days with visits` : null} /></Grid>
+      <Grid item xs={6} md={3}><Stat label="All-time visitors" value={a.visitors ?? 0} hint="daily visitors added up" /></Grid>
+      <Grid item xs={6} md={3}><Stat label="All-time page views" value={a.views ?? 0} /></Grid>
+      <Grid item xs={6} md={3}><Stat label="Busiest day" value={a.best_day_visitors ?? '—'} hint={a.best_day ? `visitors on ${fmtDay(a.best_day)}` : null} /></Grid>
+      <Grid item xs={12} md={8}>
+        <Panel title="Visitors per day" subtitle="All time">
+          {!daily.length ? <Empty /> : (
+            <LineChart
+              height={260}
+              skipAnimation={reducedMotion}
+              xAxis={[{ scaleType: 'time', data: daily.map((d) => d.date) }]}
+              series={[
+                { label: 'Page views', data: daily.map((d) => d.views), showMark: false, curve: 'linear' },
+                { label: 'Visitors', data: daily.map((d) => d.visitors), showMark: false, curve: 'linear' },
+              ]}
+            />
+          )}
+        </Panel>
+      </Grid>
+      <Grid item xs={12} md={4}>
+        <Panel title="Top pages" subtitle="All time, by page views">
+          <Bars rows={data.alltimePages.map((p) => ({ key: p.route, value: p.views }))} />
+        </Panel>
+      </Grid>
+      <Grid item xs={12}><Typography variant="overline">Last 90 days</Typography></Grid>
+    </>
+  );
+}
+
 function Behaviour({ data, reducedMotion }) {
   const o = data.overview[0] || {};
+  const allTime = data.hours === ALL_TIME;
   return (
     <Grid container spacing={2}>
+      {allTime && <AllTime data={data} reducedMotion={reducedMotion} />}
       <Grid item xs={6} md={4} lg={2}><Stat label="Visitors" value={o.visitors ?? 0} hint={o.visitors ? `${pct(o.returning_visitors / o.visitors, 0)} returning` : null} /></Grid>
       <Grid item xs={6} md={4} lg={2}><Stat label="Page views" value={o.views ?? 0} /></Grid>
       <Grid item xs={6} md={4} lg={2}><Stat label="Pages / visit" value={o.pages_per_visit?.toFixed(1) ?? '—'} /></Grid>
@@ -188,7 +247,7 @@ function Behaviour({ data, reducedMotion }) {
       <Grid item xs={6} md={4} lg={2}><Stat label="Bounce rate" value={pct(o.bounce_rate, 0)} hint="left after one page" /></Grid>
       <Grid item xs={6} md={4} lg={2}><Stat label="Active now" value={o.active_now ?? 0} hint="last 30 minutes" /></Grid>
 
-      <Grid item xs={12}>
+      {!allTime && <Grid item xs={12}>
         <Panel title="Visitors over time">
           {!data.traffic.length ? <Empty /> : (
             <LineChart
@@ -202,7 +261,7 @@ function Behaviour({ data, reducedMotion }) {
             />
           )}
         </Panel>
-      </Grid>
+      </Grid>}
 
       <Grid item xs={12}>
         <Panel title="Pages" subtitle="Entries = visits that started here · exit rate = share of views that ended the visit">
@@ -343,6 +402,186 @@ function Health({ data, reducedMotion }) {
   );
 }
 
+const VISIT_FILTERS = { sort: 'recent', visitor: '', device: '', country: '', page: '', source: '', errors: '' };
+const PAGE_SIZE = 50;
+
+function relTime(iso) {
+  const m = Math.round((Date.now() - new Date(iso)) / 60000);
+  if (m < 1) return 'just now';
+  if (m < 60) return `${m}m ago`;
+  const h = Math.round(m / 60);
+  return h < 24 ? `${h}h ago` : `${Math.round(h / 24)}d ago`;
+}
+
+const place = (v) => [v.city, v.region, v.country].filter(Boolean).join(', ') || 'Unknown';
+
+function FilterSelect({ label, value, onChange, options }) {
+  return (
+    <TextField
+      select size="small" label={label} value={value} onChange={(e) => onChange(e.target.value)} sx={{ minWidth: 150 }}
+      slotProps={{ select: { displayEmpty: true }, inputLabel: { shrink: true } }}
+    >
+      {options.map(([v, text]) => <MenuItem key={v} value={v}>{text}</MenuItem>)}
+    </TextField>
+  );
+}
+
+function VisitRow({ v, open, onToggle }) {
+  const path = v.pages || [];
+  return (
+    <>
+      <TableRow hover onClick={onToggle} sx={{ cursor: 'pointer', '& > td': { borderBottom: open ? 'none' : undefined } }}>
+        <TableCell padding="checkbox">
+          <IconButton size="small" aria-label={open ? 'Hide visit details' : 'Show visit details'} aria-expanded={open}>
+            {open ? <KeyboardArrowUp fontSize="small" /> : <KeyboardArrowDown fontSize="small" />}
+          </IconButton>
+        </TableCell>
+        <TableCell sx={{ whiteSpace: 'nowrap' }}>
+          <Tooltip title={fmtTime(v.started)}><span>{relTime(v.started)}</span></Tooltip>
+        </TableCell>
+        <TableCell>{place(v)}</TableCell>
+        <TableCell>{[v.device, v.os, v.browser].filter(Boolean).join(' · ')}</TableCell>
+        <TableCell>{v.campaign ? `${v.source} · ${v.campaign}` : v.source}</TableCell>
+        <TableCell><Chip size="small" variant="outlined" color={v.is_returning ? 'primary' : 'default'} label={v.is_returning ? 'Returning' : 'New'} /></TableCell>
+        <TableCell>
+          {v.page_count}
+          <Typography variant="caption" color="text.secondary" component="div" noWrap sx={{ maxWidth: 240 }}>
+            {path.slice(0, 3).join(' → ')}{path.length > 3 ? ' → …' : ''}
+          </Typography>
+        </TableCell>
+        <TableCell sx={{ whiteSpace: 'nowrap' }}>{fmtDuration(v.duration_s)}</TableCell>
+        <TableCell align="right">{v.click_count}</TableCell>
+        <TableCell align="right">{v.error_count ? <Chip size="small" color="error" label={v.error_count} /> : 0}</TableCell>
+      </TableRow>
+      {open && (
+        <TableRow>
+          <TableCell colSpan={10} sx={{ bgcolor: 'action.hover' }}>
+            <Grid container spacing={2} sx={{ py: 1 }}>
+              <Grid item xs={12} md={6}>
+                <Typography variant="overline">Path through the site</Typography>
+                <Stack direction="row" flexWrap="wrap" useFlexGap spacing={0.5} alignItems="center">
+                  {path.map((p, i) => (
+                    <React.Fragment key={i}>
+                      {i > 0 && <Typography variant="body2" color="text.secondary">→</Typography>}
+                      <Chip size="small" label={p} />
+                    </React.Fragment>
+                  ))}
+                </Stack>
+              </Grid>
+              <Grid item xs={12} md={6}>
+                <Typography variant="overline">Clicked</Typography>
+                <Typography variant="body2">{v.clicks?.length ? v.clicks.join(', ') : 'Nothing'}</Typography>
+              </Grid>
+              {[
+                ['Started', fmtTime(v.started)],
+                ['Last activity', fmtTime(v.last_seen)],
+                ['Deepest scroll', v.max_scroll == null ? '—' : `${Math.round(v.max_scroll)}%`],
+                ['Landing page load (LCP)', v.lcp_ms == null ? '—' : `${(v.lcp_ms / 1000).toFixed(2)}s`],
+                ['Visit id', v.session_id.slice(0, 8)],
+              ].map(([k, val]) => (
+                <Grid item xs={6} md={2.4} key={k}>
+                  <Typography variant="caption" color="text.secondary" component="div">{k}</Typography>
+                  <Typography variant="body2">{val}</Typography>
+                </Grid>
+              ))}
+            </Grid>
+          </TableCell>
+        </TableRow>
+      )}
+    </>
+  );
+}
+
+function VisitLog({ token, hours, refreshKey, options, onUnauthorized }) {
+  const [filters, setFilters] = useState(VISIT_FILTERS);
+  const [rows, setRows] = useState([]);
+  const [total, setTotal] = useState(0);
+  const [loading, setLoading] = useState(false);
+  const [error, setError] = useState(null);
+  const [open, setOpen] = useState(null);
+  const latest = useRef(0); // ignore responses from superseded filter changes
+
+  const fetchPage = useCallback(async (offset) => {
+    const id = ++latest.current;
+    setLoading(true);
+    setError(null);
+    const qs = new URLSearchParams({ view: 'visits', hours, offset, limit: PAGE_SIZE });
+    Object.entries(filters).forEach(([k, v]) => v && qs.set(k, v));
+    try {
+      const res = await fetch(`/.netlify/functions/stats?${qs}`, { headers: { authorization: `Bearer ${token}` } });
+      if (res.status === 401) return onUnauthorized();
+      const json = await res.json();
+      if (!res.ok) throw new Error(json.error || `HTTP ${res.status}`);
+      if (id !== latest.current) return;
+      setTotal(json.total);
+      setRows((prev) => (offset ? [...prev, ...json.rows] : json.rows));
+    } catch (e) {
+      if (id === latest.current) setError(`Could not load visits: ${e.message}`);
+    } finally {
+      if (id === latest.current) setLoading(false);
+    }
+  }, [token, hours, filters, onUnauthorized]);
+
+  useEffect(() => { setOpen(null); fetchPage(0); }, [fetchPage, refreshKey]);
+
+  const set = (k) => (v) => setFilters((f) => ({ ...f, [k]: v }));
+  const any = [['', 'Any']];
+  const unique = (xs) => [...new Set(xs.filter((x) => x && !x.startsWith('(unknown')))];
+
+  return (
+    <Stack spacing={2}>
+      <Stack direction="row" flexWrap="wrap" useFlexGap spacing={1.5} alignItems="center">
+        <FilterSelect label="Sort by" value={filters.sort} onChange={set('sort')}
+          options={[['recent', 'Most recent'], ['longest', 'Longest visit'], ['pages', 'Most pages'], ['clicks', 'Most clicks']]} />
+        <FilterSelect label="Visitor" value={filters.visitor} onChange={set('visitor')} options={[...any, ['new', 'New'], ['returning', 'Returning']]} />
+        <FilterSelect label="Device" value={filters.device} onChange={set('device')} options={[...any, ['mobile', 'Mobile'], ['tablet', 'Tablet'], ['desktop', 'Desktop']]} />
+        <FilterSelect label="Country" value={filters.country} onChange={set('country')} options={[...any, ...unique(options.countries.map((c) => c.key)).map((c) => [c, c])]} />
+        <FilterSelect label="Visited page" value={filters.page} onChange={set('page')} options={[...any, ...unique(options.pages.map((p) => p.route)).map((p) => [p, p])]} />
+        <FilterSelect label="Came from" value={filters.source} onChange={set('source')} options={[...any, ...unique(options.sources.map((s) => s.source)).map((s) => [s, s])]} />
+        <FilterSelect label="Errors" value={filters.errors} onChange={set('errors')} options={[...any, ['yes', 'Had errors'], ['no', 'No errors']]} />
+        <Button size="small" onClick={() => setFilters(VISIT_FILTERS)} disabled={JSON.stringify(filters) === JSON.stringify(VISIT_FILTERS)}>Reset</Button>
+      </Stack>
+
+      <Typography variant="body2" color="text.secondary">
+        Each row is one visit (a browser tab's session). The site sets no cookies, so the same person on another day or device is a new row;
+        "Returning" means this browser has visited before. Click a row for the full path. {total ? `${total} visits match.` : ''}
+      </Typography>
+
+      {error && <Alert severity="error">{error}</Alert>}
+
+      <Card variant="outlined">
+        <Box sx={{ overflowX: 'auto' }}>
+          <Table size="small" sx={{ minWidth: 980 }}>
+            <TableHead>
+              <TableRow>
+                <TableCell padding="checkbox" />
+                {['When', 'Location', 'Device', 'Came from', 'Visitor', 'Pages', 'Time on site'].map((h) => <TableCell key={h}>{h}</TableCell>)}
+                <TableCell align="right">Clicks</TableCell>
+                <TableCell align="right">Errors</TableCell>
+              </TableRow>
+            </TableHead>
+            <TableBody>
+              {rows.map((v) => (
+                <VisitRow key={v.session_id} v={v} open={open === v.session_id} onToggle={() => setOpen(open === v.session_id ? null : v.session_id)} />
+              ))}
+              {!rows.length && !loading && (
+                <TableRow><TableCell colSpan={10}><Empty /></TableCell></TableRow>
+              )}
+            </TableBody>
+          </Table>
+        </Box>
+      </Card>
+
+      <Stack direction="row" spacing={2} alignItems="center" justifyContent="center">
+        {loading && <CircularProgress size={20} aria-label="Loading visits" />}
+        {rows.length < total && !loading && (
+          <Button variant="outlined" onClick={() => fetchPage(rows.length)}>Show more ({total - rows.length} left)</Button>
+        )}
+      </Stack>
+    </Stack>
+  );
+}
+
 export default function AdminPage() {
   const reducedMotion = useMediaQuery('(prefers-reduced-motion: reduce)');
   const [token, setToken] = useState(readToken);
@@ -351,6 +590,15 @@ export default function AdminPage() {
   const [data, setData] = useState(null);
   const [error, setError] = useState(null);
   const [loading, setLoading] = useState(false);
+  const [refreshKey, setRefreshKey] = useState(0);
+
+  const signOut = useCallback((message = null) => {
+    writeToken('');
+    setToken('');
+    setData(null);
+    setError(message);
+  }, []);
+  const onUnauthorized = useCallback(() => signOut('Invalid token.'), [signOut]);
 
   const load = useCallback(async () => {
     if (!token) return;
@@ -358,7 +606,7 @@ export default function AdminPage() {
     setError(null);
     try {
       const res = await fetch(`/.netlify/functions/stats?hours=${hours}`, { headers: { authorization: `Bearer ${token}` } });
-      if (res.status === 401) { writeToken(''); setToken(''); setError('Invalid token.'); return; }
+      if (res.status === 401) { onUnauthorized(); return; }
       const json = await res.json();
       if (!res.ok) throw new Error(json.error || `HTTP ${res.status}`);
       setData(json);
@@ -367,7 +615,7 @@ export default function AdminPage() {
     } finally {
       setLoading(false);
     }
-  }, [token, hours]);
+  }, [token, hours, onUnauthorized]);
 
   useEffect(() => { load(); }, [load]);
 
@@ -387,21 +635,35 @@ export default function AdminPage() {
           <ToggleButtonGroup size="small" exclusive value={hours} onChange={(_, v) => v && setHours(v)} aria-label="Time range">
             {RANGES.map((r) => <ToggleButton key={r.hours} value={r.hours}>{r.label}</ToggleButton>)}
           </ToggleButtonGroup>
-          <Button size="small" onClick={load}>Refresh</Button>
-          <Button size="small" color="inherit" onClick={() => { writeToken(''); setToken(''); setData(null); }}>Sign out</Button>
+          <Button size="small" onClick={() => { load(); setRefreshKey((k) => k + 1); }}>Refresh</Button>
+          <Button size="small" color="inherit" onClick={() => signOut()}>Sign out</Button>
         </Stack>
       </Stack>
 
       <Tabs value={tab} onChange={(_, v) => setTab(v)} sx={{ mb: 3, borderBottom: 1, borderColor: 'divider' }}>
         <Tab value="behaviour" label="Visitor behaviour" />
+        <Tab value="visits" label="Visit log" />
         <Tab value="health" label="Site health" />
       </Tabs>
 
       {error && <Alert severity="error" sx={{ mb: 3 }}>{error}</Alert>}
+      {data?.failed?.length > 0 && (
+        <Alert severity="warning" sx={{ mb: 3 }}>
+          Some panels couldn't load ({data.failed.join(', ')}). Usually a Supabase migration hasn't been run; the stats function log has details.
+        </Alert>
+      )}
 
-      {data && (tab === 'behaviour'
-        ? <Behaviour data={data} reducedMotion={reducedMotion} />
-        : <Health data={data} reducedMotion={reducedMotion} />)}
+      {tab === 'visits' && (
+        <VisitLog
+          token={token}
+          hours={hours}
+          refreshKey={refreshKey}
+          onUnauthorized={onUnauthorized}
+          options={{ countries: data?.countries || [], pages: data?.pages || [], sources: data?.sources || [] }}
+        />
+      )}
+      {data && tab === 'behaviour' && <Behaviour data={data} reducedMotion={reducedMotion} />}
+      {data && tab === 'health' && <Health data={data} reducedMotion={reducedMotion} />}
     </Container>
   );
 }
