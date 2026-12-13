@@ -19,4 +19,14 @@ function browser(ua) {
   return 'Other';
 }
 
-module.exports = { isBot, device, browser };
+function os(ua) {
+  if (/iPhone|iPad|iPod/.test(ua)) return 'iOS';
+  if (/Android/.test(ua)) return 'Android';
+  if (/CrOS/.test(ua)) return 'ChromeOS';
+  if (/Windows/.test(ua)) return 'Windows';
+  if (/Mac OS X|Macintosh/.test(ua)) return 'macOS';
+  if (/Linux/.test(ua)) return 'Linux';
+  return 'Other';
+}
+
+module.exports = { isBot, device, browser, os };

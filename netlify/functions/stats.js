@@ -27,13 +27,23 @@ exports.handler = async function handler(event) {
   if (!Number.isInteger(hours) || hours < 1 || hours > 2160) return reply(400, { error: 'hours must be 1..2160' });
 
   const p = { p_hours: hours };
+  const dim = (d) => ['obs_breakdown', { ...p, p_dim: d }];
   const panels = {
+    // Behaviour
+    overview: ['obs_overview', p],
     traffic: ['obs_traffic', p],
-    pages: ['obs_breakdown', { ...p, p_dim: 'route' }],
-    referrers: ['obs_breakdown', { ...p, p_dim: 'referrer' }],
-    countries: ['obs_breakdown', { ...p, p_dim: 'country' }],
-    devices: ['obs_breakdown', { ...p, p_dim: 'device' }],
-    browsers: ['obs_breakdown', { ...p, p_dim: 'browser' }],
+    pages: ['obs_pages', p],
+    sources: ['obs_sources', p],
+    clicks: ['obs_clicks', p],
+    flows: ['obs_flows', p],
+    durations: ['obs_durations', p],
+    heatmap: ['obs_heatmap', p],
+    cities: dim('city'),
+    countries: dim('country'),
+    devices: dim('device'),
+    os: dim('os'),
+    browsers: dim('browser'),
+    // Health
     vitals: ['obs_vitals', p],
     errors: ['obs_errors', p],
     uptime: ['obs_uptime', p],

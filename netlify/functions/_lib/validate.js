@@ -31,8 +31,25 @@ function validateEvent(e, now, siteHost) {
   const base = { ts: clientTs(e.ts, now), route, name: null, value: null, rating: null, props: {}, referrer_host: null };
 
   switch (e.t) {
-    case 'page_view':
-      return { ...base, type: 'page_view', referrer_host: e.ref ? hostOf(e.ref, siteHost) : null };
+    case 'page_view': {
+      const props = {};
+      if (typeof e.ret === 'boolean') props.ret = e.ret;
+      for (const k of ['utm_source', 'utm_medium', 'utm_campaign']) {
+        const v = str(e[k], 100);
+        if (v) props[k] = v.toLowerCase();
+      }
+      return { ...base, type: 'page_view', props, referrer_host: e.ref ? hostOf(e.ref, siteHost) : null };
+    }
+    case 'engagement': {
+      const value = num(e.v, 0, 3600e3);
+      if (!value) return null;
+      return { ...base, type: 'engagement', value, props: { scroll: num(e.scroll, 0, 100) ?? 0 } };
+    }
+    case 'click': {
+      const label = str(e.label, 100);
+      if (!label) return null;
+      return { ...base, type: 'click', name: label, props: { href: str(e.href, 300), ext: e.ext === true } };
+    }
     case 'web_vital': {
       const value = num(e.v, 0, 600000);
       if (!VITALS.has(e.n) || value === null) return null;

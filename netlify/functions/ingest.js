@@ -3,7 +3,7 @@
  * Called via navigator.sendBeacon from src/observability/telemetry.js.
  *
  * Required env vars: SUPABASE_URL, SUPABASE_SERVICE_ROLE_KEY
- * Privacy: the client IP is never read or stored; country comes from Netlify's geo header.
+ * Privacy: the client IP is never read or stored; city/region/country come from Netlify's geo header.
  */
 const { validateBatch } = require('./_lib/validate');
 const { insert } = require('./_lib/supabase');
@@ -12,13 +12,20 @@ const ua = require('./_lib/ua');
 const NO_CONTENT = { statusCode: 204, headers: { 'cache-control': 'no-store' }, body: '' };
 const bad = (statusCode, error) => ({ statusCode, headers: { 'cache-control': 'no-store' }, body: error });
 
-function country(headers) {
-  if (headers['x-country']) return headers['x-country'].slice(0, 2);
+// Netlify's IP-derived location (city-level at best). The IP itself is never stored.
+function geo(headers) {
+  let g = {};
   try {
-    return JSON.parse(Buffer.from(headers['x-nf-geo'], 'base64').toString()).country?.code || null;
+    g = JSON.parse(Buffer.from(headers['x-nf-geo'] || '', 'base64').toString()) || {};
   } catch {
-    return null;
+    /* header missing outside Netlify */
   }
+  const cut = (v, n) => (typeof v === 'string' && v ? v.slice(0, n) : null);
+  return {
+    country: cut(g.country?.code || headers['x-country'], 2),
+    region: cut(g.subdivision?.code, 10),
+    city: cut(g.city, 80),
+  };
 }
 
 function originHost(origin) {
@@ -45,7 +52,7 @@ exports.handler = async function handler(event) {
   if (error) return bad(400, error);
   if (!rows.length) return NO_CONTENT;
 
-  const enrich = { country: country(headers), device: ua.device(userAgent), browser: ua.browser(userAgent) };
+  const enrich = { ...geo(headers), device: ua.device(userAgent), browser: ua.browser(userAgent), os: ua.os(userAgent) };
   await insert('events', rows.map((r) => ({ ...r, ...enrich })));
   return NO_CONTENT;
 };

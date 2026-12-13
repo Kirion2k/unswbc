@@ -11,18 +11,31 @@ Browser ──sendBeacon──▶ ingest fn ─▶ Supabase (Postgres) ◀─ up
 | Piece | Where |
 |---|---|
 | Schema, query functions, rollup + 90-day retention | `supabase/migrations/001_observability.sql` |
-| Browser SDK (page views, Web Vitals, errors) | `src/observability/telemetry.js`, `src/components/ErrorBoundary.js` |
+| Behaviour analytics (engagement, clicks, city, OS, flows, heatmap) | `supabase/migrations/002_behaviour_analytics.sql` |
+| Browser SDK (page views, visible time, scroll depth, clicks, Web Vitals, errors) | `src/observability/telemetry.js`, `src/components/ErrorBoundary.js` |
 | Ingest + validation (trust boundary) | `netlify/functions/ingest.js`, `netlify/functions/_lib/validate.js` |
 | Function instrumentation | `netlify/functions/_lib/obs.js` |
 | Synthetic checks | `netlify/functions/uptime-check.js`, `.github/workflows/uptime.yml` |
 | Dashboard | `/admin` → `src/pages/AdminPage.js` → `netlify/functions/stats.js` |
 | SLOs | `SLOs.md` |
 
-Privacy: no cookies and no IP stored. Session id is random per tab (`sessionStorage`), country comes from Netlify's geo header, and referrers are reduced to hostnames.
+Privacy: no cookies and no IP stored. Session id is random per tab (`sessionStorage`); `localStorage` keeps only a
+"visited before" flag for new-vs-returning counts. City/region/country come from Netlify's IP geolocation (approximate;
+campus Wi-Fi and mobile carriers usually resolve to Sydney). Referrers are reduced to hostnames. Clicks record the
+link/button label and destination path only; `mailto:`/`tel:` links are stored as the scheme, never the address or number.
+
+## What the dashboard shows
+- **Visitor behaviour:** visitors (new vs returning), page views, pages per visit, average visit length (visible-tab time),
+  bounce rate, visitors active in the last 30 minutes, a per-page table (time, scroll depth, entries, exit rate), most-clicked
+  links and buttons, traffic sources and UTM campaigns, navigation paths, a visit-length histogram, a busiest-times heatmap
+  (Sydney time), and cities, countries, device type, OS and browser.
+- **Site health:** SLOs, Core Web Vitals, errors, uptime, function health and check latency.
+
+Campaign tracking: add `?utm_source=instagram&utm_campaign=<name>` to links you post (e.g. in the Instagram bio or a story).
 To exclude your own browser, open any page with `?notrack` once (`?track` undoes it, and also enables tracking on localhost for testing).
 
 ## Setup
-1. Create a free Supabase project, then run `supabase/migrations/001_observability.sql` in its SQL editor (it enables `pg_cron`).
+1. Create a free Supabase project, then run `supabase/migrations/001_observability.sql` **and then** `002_behaviour_analytics.sql` in its SQL editor (001 enables `pg_cron`). Both are safe to re-run.
 2. In Netlify site env vars, set `SUPABASE_URL`, `SUPABASE_SERVICE_ROLE_KEY` (Project Settings → API keys → secret/service_role), and `ADMIN_TOKEN` (e.g. `openssl rand -hex 32`).
 3. In GitHub repo settings, add secrets `SUPABASE_URL` and `SUPABASE_SERVICE_ROLE_KEY`, and the variable `SITE_URL` (no trailing slash).
 4. Deploy, then visit `/admin` and paste the token.

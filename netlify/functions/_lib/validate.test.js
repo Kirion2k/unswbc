@@ -1,7 +1,7 @@
 const test = require('node:test');
 const assert = require('node:assert/strict');
 const { validateBatch } = require('./validate');
-const { isBot, device, browser } = require('./ua');
+const { isBot, device, browser, os } = require('./ua');
 
 const sid = '123e4567-e89b-42d3-a456-426614174000';
 const now = Date.parse('2026-12-13T00:00:00Z');
@@ -75,4 +75,33 @@ test('ua classification', () => {
   assert.ok(isBot('Googlebot/2.1'));
   assert.ok(isBot(''));
   assert.ok(!isBot(iphone));
+});
+
+test('behaviour events: engagement, click, page_view extras', () => {
+  const { rows } = run({
+    sid,
+    events: [
+      { t: 'page_view', r: '/', ret: true, utm_source: 'Instagram', utm_campaign: 'o-week', utm_medium: 42 },
+      { t: 'engagement', r: '/', v: 45000, scroll: 80 },
+      { t: 'engagement', r: '/', v: 0 },
+      { t: 'engagement', r: '/', v: 5e6 },
+      { t: 'engagement', r: '/', v: 1000, scroll: 500 },
+      { t: 'click', r: '/', label: 'Join Discord', href: 'https://discord.gg/x', ext: true },
+      { t: 'click', r: '/', href: '/x' },
+    ],
+  });
+  assert.deepEqual(rows[0].props, { ret: true, utm_source: 'instagram', utm_campaign: 'o-week' });
+  assert.equal(rows[1].value, 45000);
+  assert.equal(rows[1].props.scroll, 80);
+  assert.equal(rows[2].props.scroll, 0); // out-of-range scroll clamps to 0, event kept
+  assert.equal(rows[3].name, 'Join Discord');
+  assert.equal(rows[3].props.ext, true);
+  assert.equal(rows.length, 4);
+});
+
+test('os classification', () => {
+  assert.equal(os('Mozilla/5.0 (iPhone; CPU iPhone OS 17_0 like Mac OS X)'), 'iOS');
+  assert.equal(os('Mozilla/5.0 (Linux; Android 14; Pixel 8)'), 'Android');
+  assert.equal(os('Mozilla/5.0 (Windows NT 10.0; Win64; x64)'), 'Windows');
+  assert.equal(os('Mozilla/5.0 (Macintosh; Intel Mac OS X 10_15_7)'), 'macOS');
 });
