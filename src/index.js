@@ -4,15 +4,19 @@ import ClubThemeProvider from './components/ClubThemeProvider';
 import './styles/tailwind.css';
 import './index.css';
 import App from './App';
+import ErrorBoundary from './components/ErrorBoundary';
+import { initTelemetry } from './observability/telemetry';
 import 'bootstrap/dist/css/bootstrap.min.css';
 
-
+initTelemetry();
 
 const root = ReactDOM.createRoot(document.getElementById('root'));
 root.render(
   <React.StrictMode>
     <ClubThemeProvider>
-      <App />
+      <ErrorBoundary>
+        <App />
+      </ErrorBoundary>
     </ClubThemeProvider>
   </React.StrictMode>
 );

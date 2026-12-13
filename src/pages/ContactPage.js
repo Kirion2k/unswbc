@@ -9,6 +9,7 @@ import PageHero from '../components/PageHero';
 import SectionHeading from '../components/SectionHeading';
 import { Link as RouterLink } from 'react-router-dom';
 import ScrollReveal from '../components/ScrollReveal';
+import { trackHttpError } from '../observability/telemetry';
 import MagneticButton from '../components/MagneticButton';
 
 function ContactPage() {
@@ -59,9 +60,11 @@ function ContactPage() {
           access_key: accessKey,
         });
       } else {
+        trackHttpError('web3forms', response.status, result.message);
         setResponseMessage("Error sending message. Please try again.");
       }
     } catch (error) {
+      trackHttpError('web3forms', 0, error.message);
       setResponseMessage("Error sending message. Please check your connection.");
     }
   };

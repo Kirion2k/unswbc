@@ -15,6 +15,8 @@
  * slides is present for CAROUSEL_ALBUM posts: [{ image, mediaType, videoUrl }]
  */
 
+const { withObs } = require('./_lib/obs');
+
 const PAGE_SIZE = 50;
 const MAX_POSTS = Number(process.env.INSTAGRAM_MAX_POSTS || 200);
 
@@ -66,7 +68,7 @@ function mapPost(p) {
   };
 }
 
-exports.handler = async function handler() {
+async function handler() {
   const token = process.env.INSTAGRAM_ACCESS_TOKEN;
 
   if (!token) {
@@ -138,3 +140,5 @@ exports.handler = async function handler() {
     };
   }
 }
+
+exports.handler = withObs('instagram-feed', handler);

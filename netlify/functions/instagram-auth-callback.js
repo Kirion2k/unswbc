@@ -13,6 +13,8 @@
  * You will manually copy it into Netlify env var INSTAGRAM_ACCESS_TOKEN.
  */
 
+import { withObs } from './_lib/obs';
+
 function getOrigin(headers) {
   const proto = headers['x-forwarded-proto'] || 'https';
   const host = headers['host'];
@@ -29,7 +31,7 @@ async function formPost(url, form) {
   return { ok: res.ok, status: res.status, json };
 }
 
-export async function handler(event) {
+async function handle(event) {
   const appId = process.env.INSTAGRAM_APP_ID;
   const appSecret = process.env.INSTAGRAM_APP_SECRET;
 
@@ -148,5 +150,4 @@ export async function handler(event) {
   };
 }
 
-
-
+export const handler = withObs('instagram-auth-callback', handle);

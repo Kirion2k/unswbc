@@ -1,0 +1,44 @@
+# External uptime watchdog: runs outside Netlify so it still reports when Netlify itself is down.
+# Results go to Supabase (source=github). A failed run makes GitHub email the repo owner.
+# Needs repo secrets SUPABASE_URL, SUPABASE_SERVICE_ROLE_KEY and repo variable SITE_URL.
+# Note: GitHub disables scheduled workflows after 60 days without repo activity.
+name: uptime
+
+on:
+  schedule:
+    - cron: '*/10 * * * *'
+  workflow_dispatch:
+
+permissions: {}
+
+jobs:
+  check:
+    runs-on: ubuntu-latest
+    timeout-minutes: 3
+    steps:
+      - name: Probe site and record results
+        env:
+          SITE_URL: ${{ vars.SITE_URL }}
+          SUPABASE_URL: ${{ secrets.SUPABASE_URL }}
+          SUPABASE_KEY: ${{ secrets.SUPABASE_SERVICE_ROLE_KEY }}
+        run: |
+          set -u
+          rows='[]'
+          failed=0
+          for path in / /sessions; do
+            out=$(curl -s -o /dev/null -w '%{http_code} %{time_total}' --max-time 15 -A unswbc-uptime-check "$SITE_URL$path") || out="000 15"
+            status=$((10#${out% *}))
+            ms=$(awk "BEGIN{printf \"%d\", ${out#* } * 1000}")
+            ok=false; [ "$status" -ge 200 ] && [ "$status" -lt 400 ] && ok=true
+            [ "$ok" = true ] || failed=1
+            echo "$path -> $status in ${ms}ms"
+            rows=$(jq -c --arg t "$path" --argjson s "$status" --argjson ms "$ms" --argjson ok "$ok" \
+              '. + [{source:"github", target:$t, status:(if $s == 0 then null else $s end), latency_ms:$ms, ok:$ok, error:(if $ok then null else "http_\($s)" end)}]' <<<"$rows")
+          done
+          auth=()
+          case "$SUPABASE_KEY" in eyJ*) auth=(-H "Authorization: Bearer $SUPABASE_KEY");; esac
+          curl -sf -X POST "$SUPABASE_URL/rest/v1/uptime_checks" \
+            -H "apikey: $SUPABASE_KEY" "${auth[@]}" \
+            -H 'Content-Type: application/json' -H 'Prefer: return=minimal' \
+            -d "$rows" || echo "::warning::could not record results in Supabase"
+          exit $failed

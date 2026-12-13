@@ -5,4 +5,11 @@
 [functions]
   directory = "netlify/functions"
 
+# Synthetic uptime checks (observability).
+[functions."uptime-check"]
+  schedule = "*/5 * * * *"
 
+[[headers]]
+  for = "/admin"
+  [headers.values]
+    X-Robots-Tag = "noindex, nofollow"

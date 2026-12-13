@@ -20,6 +20,7 @@
 - `public/` — static assets, gallery images, thumbnails
 - `netlify/functions/` — serverless functions (Instagram feed)
 - `scripts/` — dev tooling (screenshots)
+- `supabase/migrations/` — observability schema and query functions
 
 ## Color Palette
 - Primary Navy: `#1c3c6f`
@@ -42,3 +43,8 @@
 - `REACT_APP_INSTAGRAM_FEED_URL` — Instagram feed endpoint
 - `INSTAGRAM_ACCESS_TOKEN` — Instagram API (Netlify function)
 - `INSTAGRAM_APP_ID` / `INSTAGRAM_APP_SECRET` — Instagram OAuth (Netlify function)
+- `SUPABASE_URL` / `SUPABASE_SERVICE_ROLE_KEY` — observability store (Netlify functions only, never `REACT_APP_*`)
+- `ADMIN_TOKEN` — protects the `/admin` observability dashboard
+
+## Observability
+See `docs/observability/README.md`. Report new failure paths with `trackHttpError` / `trackError` from `src/observability/telemetry.js`; wrap new Netlify functions with `withObs` from `netlify/functions/_lib/obs.js`.

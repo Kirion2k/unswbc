@@ -9,13 +9,15 @@
  * - INSTAGRAM_REDIRECT_URI (defaults to https://<site>/.netlify/functions/instagram-auth-callback)
  */
 
+import { withObs } from './_lib/obs';
+
 function getOrigin(headers) {
   const proto = headers['x-forwarded-proto'] || 'https';
   const host = headers['host'];
   return `${proto}://${host}`;
 }
 
-export async function handler(event) {
+async function handle(event) {
   const appId = process.env.INSTAGRAM_APP_ID;
 
   if (!appId) {
@@ -50,5 +52,4 @@ export async function handler(event) {
   };
 }
 
-
-
+export const handler = withObs('instagram-auth-start', handle);

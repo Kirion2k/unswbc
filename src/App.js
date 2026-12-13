@@ -1,4 +1,4 @@
-import React from 'react';
+import React, { Suspense, lazy, useEffect } from 'react';
 import { BrowserRouter as Router, Routes, Route, Navigate, useLocation } from 'react-router-dom';
 import Header from './components/Header';
 import ScrollShuttle from './components/ScrollShuttle';
@@ -18,10 +18,15 @@ import ContactPage from './pages/ContactPage';
 import TrainingsPage from './pages/TrainingsPage';
 // import NewsPage from './pages/NewsPage'; // Restore when the Instagram feed is available.
 import TrainingToast from './components/TrainingToast';
+import { trackPageView } from './observability/telemetry';
 import './App.css';
+
+const AdminPage = lazy(() => import('./pages/AdminPage'));
 
 export function AnimatedRoutes() {
   const location = useLocation();
+
+  useEffect(() => trackPageView(location.pathname), [location.pathname]);
 
   return (
     <Routes location={location} key={location.pathname}>
@@ -38,6 +43,7 @@ export function AnimatedRoutes() {
       <Route path="/meet-the-team" element={<PageTransition><MeetTheTeamPage /></PageTransition>} />
       <Route path="/view-queue" element={<ViewQueue />} />
       <Route path="/contact" element={<PageTransition><ContactPage /></PageTransition>} />
+      <Route path="/admin" element={<Suspense fallback={null}><AdminPage /></Suspense>} />
     </Routes>
   );
 }
