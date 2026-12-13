@@ -591,6 +591,7 @@ export default function AdminPage() {
   const [error, setError] = useState(null);
   const [loading, setLoading] = useState(false);
   const [refreshKey, setRefreshKey] = useState(0);
+  const [emailStatus, setEmailStatus] = useState(null); // { severity, text }
 
   const signOut = useCallback((message = null) => {
     writeToken('');
@@ -619,6 +620,19 @@ export default function AdminPage() {
 
   useEffect(() => { load(); }, [load]);
 
+  const sendTestEmail = async () => {
+    setEmailStatus({ severity: 'info', text: 'Sending test email…' });
+    try {
+      const res = await fetch('/.netlify/functions/stats?action=test-email', { method: 'POST', headers: { authorization: `Bearer ${token}` } });
+      if (res.status === 401) { onUnauthorized(); return; }
+      const json = await res.json();
+      if (!res.ok) throw new Error(json.error || `HTTP ${res.status}`);
+      setEmailStatus({ severity: 'success', text: `Test weekly report sent to ${json.to}. Check your inbox (and spam) in a minute.` });
+    } catch (e) {
+      setEmailStatus({ severity: 'error', text: `Test email failed: ${e.message}` });
+    }
+  };
+
   if (!token) return <Login error={error} onSubmit={(t) => { writeToken(t); setToken(t); }} />;
 
   return (
@@ -636,6 +650,7 @@ export default function AdminPage() {
             {RANGES.map((r) => <ToggleButton key={r.hours} value={r.hours}>{r.label}</ToggleButton>)}
           </ToggleButtonGroup>
           <Button size="small" onClick={() => { load(); setRefreshKey((k) => k + 1); }}>Refresh</Button>
+          <Button size="small" onClick={sendTestEmail} disabled={emailStatus?.severity === 'info'}>Send test email</Button>
           <Button size="small" color="inherit" onClick={() => signOut()}>Sign out</Button>
         </Stack>
       </Stack>
@@ -647,6 +662,7 @@ export default function AdminPage() {
       </Tabs>
 
       {error && <Alert severity="error" sx={{ mb: 3 }}>{error}</Alert>}
+      {emailStatus && <Alert severity={emailStatus.severity} onClose={() => setEmailStatus(null)} sx={{ mb: 3 }}>{emailStatus.text}</Alert>}
       {data?.failed?.length > 0 && (
         <Alert severity="warning" sx={{ mb: 3 }}>
           Some panels couldn't load ({data.failed.join(', ')}). Usually a Supabase migration hasn't been run; the stats function log has details.

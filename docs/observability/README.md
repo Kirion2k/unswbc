@@ -46,5 +46,17 @@ To exclude your own browser, open any page with `?notrack` once (`?track` undoes
 ## Tests
 `node --test netlify/functions/_lib/*.test.js`
 
-## Next: alerting (phase 3)
-A scheduled `alert-eval` function that evaluates rules (2 consecutive failed checks, error spike vs 7-day baseline, Instagram token failing, SLO fast burn), keeps fire/resolve state in an `alerts` table, and notifies a Discord webhook and email.
+## Email alerts and weekly report (phase 3)
+Run `supabase/migrations/004_alerting.sql`, then set these Netlify env vars:
+
+| Variable | Value |
+|---|---|
+| `RESEND_API_KEY` | API key from resend.com (free tier: 3,000 emails/month) |
+| `ALERT_EMAIL_TO` | where emails go (comma-separate for several) |
+| `ALERT_EMAIL_FROM` | optional; defaults to `UNSWBC Monitor <onboarding@resend.dev>` |
+
+Without a verified domain, Resend only delivers to the email address that owns the Resend account, so sign up with the `ALERT_EMAIL_TO` address.
+
+- **Alerts** (`alert-eval`, every 5 min): emails when a rule starts firing, a reminder once a day while it is still firing, and when it resolves. Rules (`netlify/functions/_lib/alerts.js`): site down (`/` or `/sessions` failed two checks in a row), uptime checks stopped (none for 20 min), Instagram token rejected, error spike (≥ 5 errors in an hour and over 3× the 7-day hourly average), Instagram feed failing (≥ 3 server errors in 15 min). State lives in the `alerts` table and is saved only after the email sends, so a failed send retries.
+- **Weekly report** (`weekly-report`, Monday ~9am Sydney): last 7 days vs the week before, covering visitors, page views, visit length, uptime, errors, top pages, sources, clicks, cities and devices.
+- **Test:** the **Send test email** button on `/admin` sends the weekly report immediately, marked [Test].

@@ -9,6 +9,14 @@
 [functions."uptime-check"]
   schedule = "*/5 * * * *"
 
+# Email alerts on state changes.
+[functions."alert-eval"]
+  schedule = "*/5 * * * *"
+
+# Weekly report: Sunday 22:00 UTC = Monday 9am Sydney in summer (8am in winter).
+[functions."weekly-report"]
+  schedule = "0 22 * * 0"
+
 [[headers]]
   for = "/admin"
   [headers.values]

@@ -45,6 +45,7 @@
 - `INSTAGRAM_APP_ID` / `INSTAGRAM_APP_SECRET` — Instagram OAuth (Netlify function)
 - `SUPABASE_URL` / `SUPABASE_SERVICE_ROLE_KEY` — observability store (Netlify functions only, never `REACT_APP_*`)
 - `ADMIN_TOKEN` — protects the `/admin` observability dashboard
+- `RESEND_API_KEY` / `ALERT_EMAIL_TO` (optional `ALERT_EMAIL_FROM`) — alert and weekly report emails
 
 ## Observability
 See `docs/observability/README.md`. Report new failure paths with `trackHttpError` / `trackError` from `src/observability/telemetry.js`; wrap new Netlify functions with `withObs` from `netlify/functions/_lib/obs.js`.

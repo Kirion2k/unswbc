@@ -10,13 +10,13 @@ function headers() {
 
 const configured = () => Boolean(process.env.SUPABASE_URL && process.env.SUPABASE_SERVICE_ROLE_KEY);
 
-/** Insert rows. Never throws: telemetry must not break the caller. Returns true on success. */
-async function insert(table, rows) {
+/** Insert rows (or upsert on the primary key). Never throws: telemetry must not break the caller. Returns true on success. */
+async function insert(table, rows, { upsert = false } = {}) {
   if (!configured()) return false;
   try {
     const res = await fetch(`${process.env.SUPABASE_URL}/rest/v1/${table}`, {
       method: 'POST',
-      headers: { ...headers(), prefer: 'return=minimal' },
+      headers: { ...headers(), prefer: upsert ? 'return=minimal,resolution=merge-duplicates' : 'return=minimal' },
       body: JSON.stringify(rows),
       signal: AbortSignal.timeout(2000),
     });
@@ -41,4 +41,12 @@ async function rpc(fn, args) {
   return res.json();
 }
 
-module.exports = { insert, rpc, configured };
+/** Read all rows of a small table. Throws on failure. */
+async function selectAll(table) {
+  if (!configured()) throw new Error('Supabase not configured');
+  const res = await fetch(`${process.env.SUPABASE_URL}/rest/v1/${table}?select=*`, { headers: headers(), signal: AbortSignal.timeout(8000) });
+  if (!res.ok) throw new Error(`select ${table} failed: ${res.status} ${(await res.text()).slice(0, 200)}`);
+  return res.json();
+}
+
+module.exports = { insert, rpc, selectAll, configured };

@@ -3,10 +3,13 @@
  *
  * Required env vars: ADMIN_TOKEN, SUPABASE_URL, SUPABASE_SERVICE_ROLE_KEY
  * GET ?hours=168 with `Authorization: Bearer <ADMIN_TOKEN>` → every dashboard panel in one response.
+ * POST ?action=test-email → sends the weekly report now, marked [Test] (needs RESEND_API_KEY, ALERT_EMAIL_TO).
  * Only whitelisted SQL functions are callable (see supabase/migrations/001_observability.sql).
  */
 const crypto = require('crypto');
 const { rpc } = require('./_lib/supabase');
+const { buildWeeklyReport } = require('./_lib/report');
+const { sendEmail } = require('./_lib/email');
 
 const JSON_HEADERS = { 'content-type': 'application/json; charset=utf-8', 'cache-control': 'no-store' };
 const reply = (statusCode, body) => ({ statusCode, headers: JSON_HEADERS, body: JSON.stringify(body) });
@@ -54,6 +57,17 @@ exports.handler = async function handler(event) {
 
   const hours = Number(event.queryStringParameters?.hours || 168);
   if (!Number.isInteger(hours) || hours < 1 || hours > 2160) return reply(400, { error: 'hours must be 1..2160' });
+
+  if (event.httpMethod === 'POST') {
+    if (event.queryStringParameters?.action !== 'test-email') return reply(400, { error: 'unknown action' });
+    try {
+      const { id } = await sendEmail(await buildWeeklyReport({ test: true }));
+      return reply(200, { sent: true, id, to: process.env.ALERT_EMAIL_TO });
+    } catch (e) {
+      console.error(JSON.stringify({ level: 'error', fn: 'stats', action: 'test-email', err: String(e?.message || e) }));
+      return reply(502, { error: String(e?.message || e) });
+    }
+  }
 
   if (event.queryStringParameters?.view === 'visits') return visits(event.queryStringParameters, hours);
 
