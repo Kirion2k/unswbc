@@ -2,7 +2,6 @@ import CommitteeShowcase from '../components/CommitteeShowcase';
 import PageContentSurface from '../components/PageContentSurface';
 import React from 'react'
 import { Avatar, Box, CardContent, Container, Grid, Typography } from '@mui/material'
-import { motion } from 'framer-motion'
 import { Link as RouterLink } from 'react-router-dom'
 import PageHero from '../components/PageHero'
 import SectionHeading from '../components/SectionHeading'
@@ -12,15 +11,13 @@ import MagneticButton from '../components/MagneticButton'
 
 function MeetTheTeamPage() {
   const executives = [
-    { name: 'Aaron Zhang', position: 'President' },
-    { name: 'Daniel Hu', position: 'Vice President' },
-    { name: 'Harry Shi', position: 'Secretary' },
-    { name: 'Amanda Zhang', position: 'Treasurer' },
-    { name: 'Charles Ni', position: 'Arc Delegate' },
-    { name: 'Ray Zhang', position: 'Grievance Officer' },
+    { name: 'Muyi M', position: 'President' },
+    { name: 'Chris Y', position: 'Vice President' },
+    { name: 'Amanda C', position: 'Treasurer' },
+    { name: 'Charchit B', position: 'Secretary' },
+    { name: 'Ray Z', position: 'Grievance Officer' },
+    { name: 'Imtiaz S', position: 'Arc Delegate' },
   ]
-
-
 
   return (
     <Box sx={{ bgcolor: 'var(--club-canvas)' }}>
@@ -40,33 +37,38 @@ function MeetTheTeamPage() {
           <SectionHeading overline="Leadership" align="center" title="Executives" sx={{ mb: 'var(--club-heading-gap)' }} />
         </ScrollReveal>
         <Grid container spacing={{ xs: 2, md: 3 }} justifyContent="center">
-          {executives.map((exec, index) => (
-            <Grid item xs={12} sm={6} md={4} key={index}>
-              <ScrollReveal delay={index * 0.05}>
+          {executives.map(({ name, position }, index) => (
+            <Grid item xs={12} sm={6} md={4} key={position}>
+              <ScrollReveal delay={index * 0.05} style={{ height: '100%' }}>
                 <TiltCard>
-                  <CardContent sx={{ p: { xs: 3, md: 4 } }}>
-                    <motion.div whileHover={{ scale: 1.08 }}>
-                      <Avatar
-                        variant="rounded"
-                        sx={{
-                          width: '4rem',
-                          height: '4rem',
-                          bgcolor: 'var(--club-tint)',
-                          color: 'var(--club-accent)',
-                          fontWeight: 900,
-                          mb: 2,
-                        }}
-                      >
-                        {exec.name.split(' ').slice(0, 2).map((w) => w[0]).join('')}
-                      </Avatar>
-                    </motion.div>
-                    <Typography variant="h6" sx={{ fontWeight: 900, mb: 0.5 }}>
-                      {exec.name}
-                    </Typography>
-                    <Typography sx={{ color: 'text.secondary', lineHeight: 1.7 }}>
-                      {exec.position}
-                    </Typography>
-                  </CardContent>
+                  <Box sx={{
+                    display: 'flex',
+                    flexDirection: { xs: 'row', sm: 'column' },
+                    alignItems: 'center',
+                    textAlign: { sm: 'center' },
+                    gap: 2,
+                    p: { xs: 2.5, sm: 3.5 },
+                  }}>
+                    <Avatar
+                      aria-hidden="true"
+                      sx={{
+                        width: 60,
+                        height: 60,
+                        bgcolor: 'var(--club-feature)',
+                        color: 'var(--club-accent)',
+                        border: '1px solid var(--club-line)',
+                        fontWeight: 800,
+                      }}
+                    >
+                      {name.split(' ').map((word) => word[0]).join('')}
+                    </Avatar>
+                    <Box>
+                      <Typography variant="h6" component="h3" sx={{ fontWeight: 800 }}>
+                        {name}
+                      </Typography>
+                      <Typography color="text.secondary">{position}</Typography>
+                    </Box>
+                  </Box>
                 </TiltCard>
               </ScrollReveal>
             </Grid>

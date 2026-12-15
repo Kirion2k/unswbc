@@ -1,4 +1,4 @@
-import { flightPoint, handoffPoint, journeyPoint, smoothDock, shuttleColour, buildTrail } from './ScrollShuttle';
+import { flightPoint, handoffPoint, journeyPoint, smoothDock, shuttleColour, buildTrail, trailRoute } from './ScrollShuttle';
 it('starts at the original logo and joins the gutter path after the handoff', () => {
   const source = { x: 38, y: 48 };
   const target = flightPoint(.02, 1440, 1000);
@@ -56,4 +56,14 @@ it('tracks the visible footer during a spring-delayed landing', () => {
   const layout = { width: 1440, height: 1000, maxScroll: 9000, source: { x: 38, y: 48, size: 38 }, footer: { x: 102, y: 9650, size: 32 } };
   const point = journeyPoint(.999, layout, 9000);
   expect(point.y).toBeCloseTo(650, 1);
+});
+
+it('draws a visible trail on the first frame after a pause in either direction', () => {
+  const layout = { width: 1440, height: 900 };
+  const shuttle = flightPoint(.5, layout.width, layout.height);
+  for (const direction of [1, -1]) {
+    const trail = buildTrail(trailRoute(.5, direction, layout));
+    expect(trail.length).toBeGreaterThan(1);
+    expect(trail.every(point => (shuttle.y - point.y) * direction > 0)).toBe(true);
+  }
 });

@@ -8,6 +8,7 @@ const categories = {
   general: 'General',
   sessions: 'Sessions',
   equipment: 'Equipment',
+  training: 'Training',
   events: 'Events & Teams',
 };
 
@@ -17,6 +18,16 @@ const faqData = {
       question: 'How do I join the UNSW Badminton Club?',
       answer:
         'You can join by signing up during our weekly sessions — please visit the Sessions page for more info. Come to our desk on the day to register and pay. There is no need to inform us in advance before joining.',
+    },
+    {
+      question: 'Can I come alone?',
+      answer:
+        'Absolutely! Many members come on their own. We’ll match you with other players so you can get on court and meet new people.',
+    },
+    {
+      question: 'Can I try a session before becoming a member?',
+      answer:
+        'Yes! You can join a social session as a casual visitor before deciding whether to buy a membership.',
     },
     {
       question: 'What skill levels can I expect?',
@@ -46,6 +57,21 @@ const faqData = {
         'We operate on a queueing system. You can either be grouped with random players or request to queue with your friends. After finishing a match, come back to the desk to add your name back to the queue.',
     },
     {
+      question: 'Do you play singles or doubles?',
+      answer:
+        'We mostly play doubles at social sessions so more people can get on court and everyone gets more playing time.',
+    },
+    {
+      question: 'Can I arrive late or leave early?',
+      answer:
+        'You’re welcome to join a social session partway through or leave early. The standard session fee still applies.',
+    },
+    {
+      question: 'Do sessions run during university holidays and exam periods?',
+      answer:
+        'Yes! We run sessions throughout university breaks and exam periods. If the UNSW Fitness and Aquatic Centre is closed, including on some public holidays, we won’t run a session that day.',
+    },
+    {
       question: 'How long can I expect to wait?',
       answer:
         'Sessions can get busy, especially early in term. During peak periods you may wait 30 to 40 minutes between games. We usually have 6 courts running.',
@@ -56,7 +82,7 @@ const faqData = {
         'We accept cash or bank transfer on the day. If paying by bank transfer, use your full name as the reference. Account details are available at the desk and on the Sessions page.',
     },
     {
-      question: 'Do I need to register in advance?',
+      question: 'Do I need to register in advance for social sessions?',
       answer:
         'No sign ups or prior registrations are needed. Just show up, come to the badminton desk on level 2, and register on the day.',
     },
@@ -65,7 +91,7 @@ const faqData = {
     {
       question: 'Do I need to bring my own racket?',
       answer:
-        'Yes — the club does not provide rackets or personal gear. If you need a racket, UNSW FAC does offer racket hire on-site.',
+        'Please bring your own racket if you can. If you need to borrow one, ask at the badminton desk. We’ll hold your ID card or another agreed item as collateral until you return the racket.',
     },
     {
       question: 'Do you provide shuttles during sessions?',
@@ -76,6 +102,18 @@ const faqData = {
       question: 'What should I wear?',
       answer:
         'Standard non-marking sports shoes and comfortable athletic wear. Court shoes are strongly recommended — running shoes on a badminton court can affect your movement and grip.',
+    },
+  ],
+  training: [
+    {
+      question: 'What’s the difference between social sessions and training?',
+      answer:
+        'At social sessions, you play games and meet other players. At training, a coach helps you improve your technique, footwork and game strategy through structured practice.',
+    },
+    {
+      question: 'Do I need to book training in advance?',
+      answer:
+        'Yes. Training spots are limited, so please book in advance through Eventbrite. You’ll find the booking link on our Training page.',
     },
   ],
   events: [

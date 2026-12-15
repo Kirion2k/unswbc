@@ -50,6 +50,18 @@ export function buildTrail(history, gap = 24, length = 180) {
   return points.reverse();
 }
 
+// Sample the route behind the shuttle even on short scrolls after a pause.
+export function trailRoute(distance, direction, { width, height }) {
+  const step = 5 / Math.max(1, (height - 200) * .94);
+  const points = [];
+  for (let i = 0; i <= 44; i++) {
+    const progress = distance - direction * i * step;
+    if (progress < 0 || progress > 1) break;
+    points.push(flightPoint(progress, width, height));
+  }
+  return points.reverse();
+}
+
 export function shuttleColour(worldY, layout) {
   const blend = smoothDock((worldY - (layout.heroBottom - layout.heroFade)) / Math.max(1, layout.heroFade));
   return layout.dark ? '#ffffff' : `color-mix(in srgb, #ffffff ${(1 - blend) * 100}%, #1c3c6f)`;
@@ -71,7 +83,7 @@ function ShuttleFlight() {
   const heading = useRef(null);
   const targetHeading = useRef(0);
   const direction = useRef(1);
-  const history = useRef([]);
+  const trailGradient = useRef(null);
   const { pathname } = useLocation();
   const { scrollYProgress } = useScroll();
   const flight = useSpring(scrollYProgress, { stiffness: 160, damping: 26, restDelta: .00001, restSpeed: .00001 });
@@ -81,7 +93,7 @@ function ShuttleFlight() {
     if (!shuttle.current) return;
     const movement = distance - previous.current;
     const moving = Math.abs(movement) > .000001;
-    if (moving && Math.sign(movement) !== direction.current) { history.current = []; direction.current = Math.sign(movement); }
+    if (moving) direction.current = Math.sign(movement);
     previous.current = distance;
     const point = journeyPoint(distance, layout.current, window.scrollY);
     if (moving || heading.current === null) {
@@ -95,7 +107,13 @@ function ShuttleFlight() {
     }
     const freeFlight = point.launch * (1 - point.landing);
     shuttle.current.setAttribute('transform', `translate(${point.x} ${point.y}) rotate(${heading.current * smoothDock(freeFlight)}) scale(${point.size / 36})`);
-    overlay.current.style.color = shuttleColour(point.scrollY + point.y, layout.current);
+    // The page moves ahead of the spring. Match the colours to the visible hero.
+    const { heroBottom, heroFade, dark } = layout.current;
+    const boundary = heroBottom - window.scrollY;
+    overlay.current.style.color = shuttleColour(window.scrollY + point.y, layout.current);
+    trailGradient.current.setAttribute('y1', boundary - heroFade);
+    trailGradient.current.setAttribute('y2', boundary);
+    trailGradient.current.lastElementChild.setAttribute('stop-color', dark ? '#ffffff' : '#1c3c6f');
     const opacity = visibility.get();
     // The same mask/opacity handoff works in either direction at both logos.
     headerLogo.current?.style.setProperty('--logo-shuttle-opacity', String(1 - opacity * (1 - point.landing)));
@@ -103,23 +121,16 @@ function ShuttleFlight() {
     const speed = Math.min(1, Math.abs(flight.getVelocity()) * 30);
     const remaining = layout.current.maxScroll - point.scrollY;
     const inFlight = point.launch > .999 && remaining > 620;
-    if (!inFlight) history.current = [];
-    else if (moving) {
-      const last = history.current[history.current.length - 1];
-      if (!last || Math.hypot(point.x - last.x, point.y - last.y) > .65) {
-        history.current.push({ x: point.x, y: point.y });
-        if (history.current.length > 400) history.current.shift();
-      }
-    }
+    const route = inFlight ? trailRoute(distance, direction.current, layout.current) : [];
     const fadeBeforeLanding = smoothDock((remaining - 620) / 160);
     const fadeAfterLaunch = smoothDock((point.scrollY - 320) / 160);
     const facingFlight = smoothDock(1 - Math.abs(targetHeading.current - heading.current) / 45);
     tails.current.forEach((tail, index) => {
       if (!tail) return;
-      const points = buildTrail(history.current, point.size * .5 + 6, 190 - index * 20);
+      const points = buildTrail(route, point.size * .5 + 6, 190 - index * 20);
       const length = points.reduce((total, p, i) => i ? total + Math.hypot(p.x - points[i - 1].x, p.y - points[i - 1].y) : 0, 0);
       tail.setAttribute('d', points.map((p, i) => `${i ? 'L' : 'M'}${p.x} ${p.y}`).join(' '));
-      tail.setAttribute('opacity', (.2 + speed * .25) * (index + 1) / 3 * smoothDock(length / 40) * fadeBeforeLanding * fadeAfterLaunch * facingFlight);
+      tail.setAttribute('opacity', (.35 + speed * .25) * (index + 1) / 3 * smoothDock(length / 40) * fadeBeforeLanding * fadeAfterLaunch * facingFlight);
     });
   }, [flight, visibility]);
   useMotionValueEvent(flight, 'change', placeShuttle);
@@ -170,10 +181,10 @@ function ShuttleFlight() {
   useEffect(() => {
     let timer;
     const hide = () => visibility.set(0);
-    const show = () => { if (visibility.get() < .02) history.current = []; visibility.set(1); clearTimeout(timer); timer = setTimeout(hide, 320); };
+    const show = () => { visibility.set(1); clearTimeout(timer); timer = setTimeout(hide, 320); };
     hide();
     const progress = Math.max(0, Math.min(1, window.scrollY / layout.current.maxScroll));
-    previous.current = progress; heading.current = null; history.current = [];
+    previous.current = progress; heading.current = null;
     flight.jump(progress); placeShuttle(progress);
     window.addEventListener('scroll', show, { passive: true });
     return () => {
@@ -183,8 +194,14 @@ function ShuttleFlight() {
   }, [pathname, flight, scrollYProgress, placeShuttle, visibility]);
 
   return <Box component={motion.svg} ref={overlay} data-scroll-shuttle aria-hidden="true" focusable="false" preserveAspectRatio="none" style={{ opacity: visibility }}
-    sx={{ position: 'fixed', inset: 0, width: 100, height: '100dvh', zIndex: 1200, pointerEvents: 'none', overflow: 'hidden', transition: 'color 220ms linear' }}>
-    {[0, 1, 2].map(index => <path key={index} ref={element => { tails.current[index] = element; }} data-shuttle-tail fill="none" stroke="currentColor" strokeWidth={.9 + index * .45} strokeLinecap="round" opacity="0" />)}
+    sx={{ position: 'fixed', inset: 0, width: 100, height: '100dvh', zIndex: 1200, pointerEvents: 'none', overflow: 'hidden' }}>
+    <defs>
+      <linearGradient id="shuttle-trail" ref={trailGradient} gradientUnits="userSpaceOnUse" x1="0" x2="0">
+        <stop offset="30%" stopColor="#ffffff" />
+        <stop offset="70%" stopColor="#1c3c6f" />
+      </linearGradient>
+    </defs>
+    {[0, 1, 2].map(index => <path key={index} ref={element => { tails.current[index] = element; }} data-shuttle-tail fill="none" stroke="url(#shuttle-trail)" strokeWidth={.9 + index * .45} strokeLinecap="round" opacity="0" />)}
     <g ref={shuttle} data-brand-scroll-shuttle><BrandShuttleShape /></g>
   </Box>;
 }
