@@ -1,11 +1,14 @@
-import React, { useRef } from 'react';
+import React, { useLayoutEffect, useRef } from 'react';
 import { cleanup, fireEvent, render, screen, waitFor } from '@testing-library/react';
 import useHeroVideo from './useHeroVideo';
 
-function Hero({ visible = true, reducedMotion = false }) {
+function Hero({ visible = true, reducedMotion = false, preloadError = false }) {
   const ref = useRef(null);
-  const { needsPlayButton, play } = useHeroVideo(ref, { visible, reducedMotion, source: '/video-mobile.mp4' });
-  return <><video ref={ref} data-testid="video" />{needsPlayButton && <button onClick={play}>Play background video</button>}</>;
+  useLayoutEffect(() => {
+    if (preloadError) Object.defineProperty(ref.current, 'error', { value: { code: 4 } });
+  }, [preloadError]);
+  const { failed, needsPlayButton, play } = useHeroVideo(ref, { visible, reducedMotion });
+  return <><video ref={ref} data-testid="video" />{failed && <span>Video unavailable</span>}{needsPlayButton && <button onClick={play}>Play background video</button>}</>;
 }
 let play;
 let pause;
@@ -43,4 +46,21 @@ test('reduced motion waits for an explicit play action without interrupting it',
   fireEvent.click(screen.getByRole('button'));
   expect(play).toHaveBeenCalled();
   expect(pause.mock.calls.length).toBe(pauses);
+});
+
+test('only reports a failed video on a media error, not while buffering', () => {
+  render(<Hero />);
+  const video = screen.getByTestId('video');
+  fireEvent.waiting(video);
+  fireEvent.stalled(video);
+  expect(screen.queryByText('Video unavailable')).toBeNull();
+  fireEvent.error(video);
+  expect(screen.getByText('Video unavailable')).toBeTruthy();
+  expect(screen.queryByRole('button')).toBeNull();
+});
+
+test('detects an error that occurred before the preloaded video mounted', () => {
+  render(<Hero preloadError />);
+  expect(screen.getByText('Video unavailable')).toBeTruthy();
+  expect(play).not.toHaveBeenCalled();
 });

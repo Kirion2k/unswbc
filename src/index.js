@@ -33,7 +33,7 @@ if (initialLoader) {
   const elapsed = Math.max(0, now - start);
   const remaining = Math.max(0, minMs - elapsed);
 
-  window.setTimeout(() => {
+  const reveal = () => {
     initialLoader.classList.add('initial-loader--hide');
     window.setTimeout(() => {
       try {
@@ -42,6 +42,25 @@ if (initialLoader) {
         // no-op
       }
     }, 350);
+  };
+
+  window.setTimeout(() => {
+    const video = document.querySelector('#home-video-preload, [data-page-hero] video');
+    if (!video || video.error || video.readyState >= HTMLMediaElement.HAVE_CURRENT_DATA) {
+      reveal();
+      return;
+    }
+
+    // Give a slow first frame a brief grace period without trapping visitors on the loader.
+    const finish = () => {
+      clearTimeout(timeout);
+      video.removeEventListener('loadeddata', finish);
+      video.removeEventListener('error', finish);
+      reveal();
+    };
+    const timeout = window.setTimeout(finish, 1200);
+    video.addEventListener('loadeddata', finish);
+    video.addEventListener('error', finish);
   }, remaining);
 }
 

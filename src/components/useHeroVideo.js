@@ -1,9 +1,10 @@
 import { useCallback, useEffect, useState } from 'react';
 
-export default function useHeroVideo(videoRef, { visible, reducedMotion, source }) {
+export default function useHeroVideo(videoRef, { visible, reducedMotion }) {
   const [requested, setRequested] = useState(false);
   const [blocked, setBlocked] = useState(false);
-  const active = visible && (!reducedMotion || requested);
+  const [failed, setFailed] = useState(false);
+  const active = !failed && visible && (!reducedMotion || requested);
   const tryPlay = useCallback(() => {
     const video = videoRef.current;
     if (!video) return;
@@ -17,7 +18,16 @@ export default function useHeroVideo(videoRef, { visible, reducedMotion, source 
 
   useEffect(() => {
     const video = videoRef.current;
-    if (!video) return;
+    const fail = () => setFailed(true);
+    // A preloaded video can fail before React mounts.
+    if (video.error) fail();
+    video.addEventListener('error', fail);
+    return () => video.removeEventListener('error', fail);
+  }, [videoRef]);
+
+  useEffect(() => {
+    const video = videoRef.current;
+    if (!video || video.error) return;
     const ready = () => { if (active) tryPlay(); else video.pause(); };
     const playing = () => setBlocked(false);
     video.addEventListener('loadeddata', ready);
@@ -27,7 +37,7 @@ export default function useHeroVideo(videoRef, { visible, reducedMotion, source 
       video.removeEventListener('loadeddata', ready);
       video.removeEventListener('playing', playing);
     };
-  }, [active, source, tryPlay, videoRef]);
+  }, [active, tryPlay, videoRef]);
   useEffect(() => {
     if (!blocked || !active) return;
     document.addEventListener('pointerdown', tryPlay, { passive: true });
@@ -39,7 +49,8 @@ export default function useHeroVideo(videoRef, { visible, reducedMotion, source 
   }, [videoRef]);
 
   return {
-    needsPlayButton: blocked || (reducedMotion && !requested),
+    failed,
+    needsPlayButton: !failed && (blocked || (reducedMotion && !requested)),
     play: () => { setRequested(true); tryPlay(); },
   };
 }

@@ -1,7 +1,7 @@
 import DiscordIcon from '../components/DiscordIcon';
 import { DISCORD_INVITE } from '../utils/clubLinks';
 import PageContentSurface from '../components/PageContentSurface';
-import React, { useEffect, useRef, useState } from 'react';
+import React, { useEffect, useLayoutEffect, useRef, useState } from 'react';
 import { Link as RouterLink } from 'react-router-dom';
 import {
   Box,
@@ -11,9 +11,8 @@ import {
   Container,
   Grid,
   Typography,
-  useMediaQuery,
 } from '@mui/material';
-import { motion, useReducedMotion, useInView } from 'framer-motion';
+import { motion, useReducedMotion } from 'framer-motion';
 import { keyframes } from '@mui/system';
 // import InstagramIcon from '@mui/icons-material/Instagram';
 import SectionHeading from '../components/SectionHeading';
@@ -43,7 +42,31 @@ function HomePage() {
   const heroRef = useRef(null);
   useHeroScroll(heroRef);
   const videoRef = useRef(null);
-  const heroVisible = useInView(heroRef);
+  const videoHost = useRef(null);
+  const [heroVisible, setHeroVisible] = useState(true);
+
+  useLayoutEffect(() => {
+    // Reuse the in-progress media request. Client-side navigation starts a new one.
+    const video = videoRef.current || document.getElementById('home-video-preload') || document.createElement('video');
+    video.removeAttribute('id');
+    video.hidden = false;
+    video.loop = true;
+    video.playsInline = true;
+    video.muted = true;
+    video.preload = 'auto';
+    if (!video.src) {
+      video.src = window.matchMedia('(max-width: 767px)').matches ? '/video-mobile.mp4' : '/video-web.mp4';
+    }
+    videoHost.current.appendChild(video);
+    videoRef.current = video;
+    return () => video.remove();
+  }, []);
+
+  useEffect(() => {
+    const observer = new IntersectionObserver(([entry]) => setHeroVisible(entry.isIntersecting));
+    observer.observe(heroRef.current);
+    return () => observer.disconnect();
+  }, []);
   const [documentVisible, setDocumentVisible] = useState(!document.hidden);
   const heroActive = heroVisible && documentVisible && !prefersReducedMotion;
 
@@ -53,14 +76,10 @@ function HomePage() {
     return () => document.removeEventListener('visibilitychange', update);
   }, []);
 
-  const mobile = useMediaQuery('(max-width: 767px)', { noSsr: true });
-  const videoSource = mobile ? '/video-mobile.mp4' : '/video-web.mp4';
-  const { needsPlayButton, play: playVideo } = useHeroVideo(videoRef, {
+  const { failed, needsPlayButton, play: playVideo } = useHeroVideo(videoRef, {
     visible: heroVisible && documentVisible,
     reducedMotion: prefersReducedMotion,
-    source: videoSource,
   });
-  const heroImage = '/optimized/unsw-64.jpg';
 
   const featureSections = [
     {
@@ -119,25 +138,19 @@ function HomePage() {
         }}
       >
         <Box
-          component={motion.video}
-          ref={videoRef}
-          src={videoSource}
-          autoPlay={!prefersReducedMotion}
-          muted
-          loop
-          playsInline
-          preload="auto"
-          poster={heroImage}
-          initial={prefersReducedMotion ? { opacity: 0.45 } : { opacity: 0, scale: 1.06 }}
-          animate={{ opacity: 0.45, scale: 1 }}
-          transition={{ duration: 2.5 }}
+          ref={videoHost}
+          aria-hidden="true"
           sx={{
             position: 'absolute',
             inset: 0,
-            width: '100%',
-            height: '100%',
-            objectFit: 'cover',
-            objectPosition: 'center center',
+            opacity: 0.45,
+            background: failed ? 'url(/optimized/unsw-64.jpg) center / cover' : undefined,
+            '& video': {
+              display: failed ? 'none' : 'block',
+              width: '100%',
+              height: '100%',
+              objectFit: 'cover',
+            },
           }}
         />
 

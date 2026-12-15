@@ -30,9 +30,22 @@
       }
     </style>
     <link rel="preload" as="image" href="%PUBLIC_URL%/logo-white.png" fetchpriority="high" />
-    <link rel="preload" as="image" href="%PUBLIC_URL%/optimized/unsw-64.jpg" fetchpriority="high" />
   </head>
   <body>
+
+    <!-- Start fetching the actual hero before the app bundle runs. -->
+    <script>
+      if (location.pathname === '/') {
+        const video = document.createElement('video');
+        video.id = 'home-video-preload';
+        video.hidden = true;
+        video.preload = 'auto';
+        video.muted = true;
+        video.playsInline = true;
+        video.src = matchMedia('(max-width: 767px)').matches ? '/video-mobile.mp4' : '/video-web.mp4';
+        document.body.appendChild(video);
+      }
+    </script>
 
     <!-- ─── Initial loader ──────────────────────────────────────────────────── -->
     <div id="initial-loader" role="status" aria-label="Loading UNSW Badminton Club" data-min-ms="1800">
