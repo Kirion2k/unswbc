@@ -10,9 +10,9 @@
 .committee-role-arrow { flex-shrink: 0; color: var(--club-muted); opacity: .5; transition: transform 250ms ease, opacity 200ms ease; }
 .committee-role[aria-pressed='true'] .committee-role-arrow { transform: translate(2px,-2px); opacity: 1; color: var(--club-accent); }
 .committee-role:focus-visible { outline: 2px solid var(--club-accent); outline-offset: -2px; border-radius: 12px; }
-.committee-feature { position: relative; overflow: hidden; isolation: isolate; min-height: 580px; margin: 0; border-radius: var(--club-radius); background: #10213b; }
+.committee-feature { position: relative; overflow: hidden; isolation: isolate; min-height: 580px; margin: 0; border-radius: var(--club-radius); background: oklch(24.82% 0.0547 258.6); }
 .committee-feature img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; }
-.committee-feature-shade { position: absolute; inset: 0; background: linear-gradient(180deg, rgba(5,15,30,.32), transparent 35%, rgba(5,15,30,.85)); pointer-events: none; }
+.committee-feature-shade { position: absolute; inset: 0; background: linear-gradient(180deg in oklch, rgba(5,15,30,.32), transparent 35%, rgba(5,15,30,.85)); pointer-events: none; }
 .committee-feature figcaption { position: absolute; bottom: 3.5rem; left: 2rem; right: 2rem; color: white; display: flex; flex-direction: column; gap: .75rem; }
 .committee-feature-title { display: block; max-width: 16ch; font-size: clamp(1.8rem, 3vw, 2.75rem); line-height: 1.08; font-weight: 800; letter-spacing: -.035em; }
 .committee-photo-progress { position: absolute; bottom: 2rem; left: 2rem; right: 2rem; display: flex; gap: 6px; }

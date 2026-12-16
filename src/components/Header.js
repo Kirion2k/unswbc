@@ -88,16 +88,16 @@ function Header() {
   };
 
   const navLinks = [
-    { label: 'Home', to: '/', icon: <House size={16} strokeWidth={1.7} aria-hidden="true" /> },
-    { label: 'About', to: '/about', icon: <Info size={16} strokeWidth={1.7} aria-hidden="true" /> },
-    { label: 'Our Team', to: '/meet-the-team', icon: <UsersRound size={16} strokeWidth={1.7} aria-hidden="true" /> },
-    { label: 'Photo Gallery', to: '/photo-gallery', icon: <Images size={16} strokeWidth={1.7} aria-hidden="true" /> },
-    { label: 'Sessions', to: '/sessions', icon: <CalendarDays size={16} strokeWidth={1.7} aria-hidden="true" /> },
-    { label: 'Trainings', to: '/trainings', icon: <Dumbbell size={16} strokeWidth={1.7} aria-hidden="true" /> },
+    { label: 'Home', to: '/', icon: <House size={16} strokeWidth={2.4} aria-hidden="true" /> },
+    { label: 'About', to: '/about', icon: <Info size={16} strokeWidth={2.4} aria-hidden="true" /> },
+    { label: 'Our Team', to: '/meet-the-team', icon: <UsersRound size={16} strokeWidth={2.4} aria-hidden="true" /> },
+    { label: 'Photo Gallery', to: '/photo-gallery', icon: <Images size={16} strokeWidth={2.4} aria-hidden="true" /> },
+    { label: 'Sessions', to: '/sessions', icon: <CalendarDays size={16} strokeWidth={2.4} aria-hidden="true" /> },
+    { label: 'Trainings', to: '/trainings', icon: <Dumbbell size={16} strokeWidth={2.4} aria-hidden="true" /> },
     // { label: 'News', to: '/news' }, // Restore with the Instagram feed.
-    { label: 'FAQs', to: '/faqs', icon: <CircleHelp size={16} strokeWidth={1.7} aria-hidden="true" /> },
-    { label: 'View Queue', to: '/view-queue', icon: <ListOrdered size={16} strokeWidth={1.7} aria-hidden="true" /> },
-    { label: 'Contact', to: '/contact', icon: <Mail size={16} strokeWidth={1.7} aria-hidden="true" /> },
+    { label: 'FAQs', to: '/faqs', icon: <CircleHelp size={16} strokeWidth={2.4} aria-hidden="true" /> },
+    { label: 'View Queue', to: '/view-queue', icon: <ListOrdered size={16} strokeWidth={2.4} aria-hidden="true" /> },
+    { label: 'Contact', to: '/contact', icon: <Mail size={16} strokeWidth={2.4} aria-hidden="true" /> },
   ];
 
   const drawer = (

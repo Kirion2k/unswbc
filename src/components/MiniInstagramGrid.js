@@ -1,3 +1,4 @@
+import { IconSwap } from './ui/icon-swap';
 import React, { useState, useEffect, useRef } from 'react';
 import { Box, IconButton, Skeleton, Typography } from '@mui/material';
 import { Link as RouterLink } from 'react-router-dom';
@@ -132,13 +133,13 @@ function PostModal({ post, onClose }) {
         transition={{ duration: 0.28, ease: [0.25, 0.1, 0.25, 1] }}
         style={{
           background: 'white', borderRadius: 12, overflow: 'hidden',
-          maxWidth: 900, width: '100%', maxHeight: '90vh',
+          maxWidth: 900, width: '100%', maxHeight: '90dvh',
           display: 'flex', flexDirection: 'row',
         }}
         onClick={(e) => e.stopPropagation()}
       >
         {/* Media */}
-        <Box sx={{ flex: '0 0 auto', width: { xs: '100%', md: '56%' }, bgcolor: 'black', position: 'relative', display: 'flex', alignItems: 'center', justifyContent: 'center', maxHeight: '90vh' }}>
+        <Box sx={{ flex: '0 0 auto', width: { xs: '100%', md: '56%' }, bgcolor: 'black', position: 'relative', display: 'flex', alignItems: 'center', justifyContent: 'center', maxHeight: '90dvh' }}>
           <AnimatePresence mode="wait">
             <motion.div
               key={slideIdx}
@@ -155,10 +156,10 @@ function PostModal({ post, onClose }) {
                   muted={muted}
                   loop
                   playsInline
-                  style={{ width: '100%', maxHeight: '90vh', objectFit: 'contain', display: 'block' }}
+                  style={{ width: '100%', maxHeight: '90dvh', objectFit: 'contain', display: 'block' }}
                 />
               ) : (
-                <img src={slide.image} alt="" style={{ width: '100%', maxHeight: '90vh', objectFit: 'contain', display: 'block' }} />
+                <img src={slide.image} alt="" style={{ width: '100%', maxHeight: '90dvh', objectFit: 'contain', display: 'block' }} />
               )}
             </motion.div>
           </AnimatePresence>
@@ -188,7 +189,7 @@ function PostModal({ post, onClose }) {
               sx={{ position: 'absolute', bottom: total > 1 ? 34 : 12, right: 12, bgcolor: 'rgba(0,0,0,0.55)', color: 'white', '&:hover': { bgcolor: 'rgba(0,0,0,0.75)' } }}
               size="small"
             >
-              {muted ? <VolumeOffIcon fontSize="small" /> : <VolumeUpIcon fontSize="small" />}
+              <IconSwap active={muted}><VolumeUpIcon fontSize="small" /><VolumeOffIcon fontSize="small" /></IconSwap>
             </IconButton>
           )}
         </Box>
@@ -196,7 +197,7 @@ function PostModal({ post, onClose }) {
         {/* Info */}
         <Box sx={{ display: { xs: 'none', md: 'flex' }, flexDirection: 'column', flex: 1, overflow: 'hidden' }}>
           <Box sx={{ display: 'flex', alignItems: 'center', gap: 1.5, p: 2, borderBottom: '1px solid rgba(0,0,0,0.1)' }}>
-            <Box sx={{ width: 34, height: 34, borderRadius: '50%', bgcolor: '#1c3c6f', display: 'grid', placeItems: 'center', flex: '0 0 auto' }}>
+            <Box sx={{ width: 34, height: 34, borderRadius: '50%', bgcolor: 'oklch(36.12% 0.0961 259.4)', display: 'grid', placeItems: 'center', flex: '0 0 auto' }}>
               <img src={logo} alt="UNSWBC" style={{ height: 18, objectFit: 'contain' }} />
             </Box>
             <Typography sx={{ fontWeight: 800, fontSize: '0.9rem' }}>unswbadminton</Typography>
@@ -208,7 +209,7 @@ function PostModal({ post, onClose }) {
           </Box>
           <Box sx={{ flex: 1, overflowY: 'auto', p: 2.5 }}>
             {post.caption ? (
-              <Typography sx={{ color: '#262626', lineHeight: 1.8, fontSize: '0.88rem', whiteSpace: 'pre-line' }}>
+              <Typography sx={{ color: 'oklch(26.86% 0 0)', lineHeight: 1.8, fontSize: '0.88rem', whiteSpace: 'pre-line' }}>
                 {post.caption}
               </Typography>
             ) : (
@@ -225,7 +226,7 @@ function PostModal({ post, onClose }) {
               variant="contained"
               size="small"
               startIcon={<InstagramIcon sx={{ fontSize: '16px !important' }} />}
-              sx={{ bgcolor: '#1c3c6f', color: 'white', fontWeight: 800, fontSize: '0.8rem', '&:hover': { bgcolor: '#123456' } }}
+              sx={{ bgcolor: 'oklch(36.12% 0.0961 259.4)', color: 'white', fontWeight: 800, fontSize: '0.8rem', '&:hover': { bgcolor: 'oklch(31.92% 0.0725 251.2)' } }}
             >
               Open on Instagram
             </MagneticButton>
@@ -293,7 +294,7 @@ export default function MiniInstagramGrid({ maxItems = 9, columns = 3, gap = '3p
           <Box sx={{ gridColumn: '1 / -1', p: 4, textAlign: 'center' }}>
             <Typography sx={{ color: 'text.secondary', fontSize: '0.9rem' }}>
               Couldn't load posts.{' '}
-              <a href="https://www.instagram.com/unswbadminton/" target="_blank" rel="noopener noreferrer" style={{ color: '#1c3c6f' }}>
+              <a href="https://www.instagram.com/unswbadminton/" target="_blank" rel="noopener noreferrer" style={{ color: 'oklch(36.12% 0.0961 259.4)' }}>
                 Visit us on Instagram
               </a>
             </Typography>
@@ -313,7 +314,7 @@ export default function MiniInstagramGrid({ maxItems = 9, columns = 3, gap = '3p
             variant="outlined"
             size="small"
             startIcon={<InstagramIcon />}
-            sx={{ fontWeight: 800, borderColor: '#1c3c6f', color: '#1c3c6f', '&:hover': { borderColor: '#123456', bgcolor: 'rgba(28,60,111,0.06)' } }}
+            sx={{ fontWeight: 800, borderColor: 'var(--club-accent-line)', color: 'oklch(36.12% 0.0961 259.4)', '&:hover': { borderColor: 'var(--club-accent-line-hover)', bgcolor: 'rgba(28,60,111,0.06)' } }}
           >
             View all on Club Updates →
           </MagneticButton>

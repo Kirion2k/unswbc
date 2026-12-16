@@ -161,7 +161,7 @@ export default function FouitaInstagramFeed({
 
       {error ? (
         <Box sx={{ p: 3 }}>
-          <Box sx={{ fontWeight: 900, color: '#1c3c6f', mb: 1 }}>Couldn’t load the Instagram feed</Box>
+          <Box sx={{ fontWeight: 900, color: 'var(--club-accent)', mb: 1 }}>Couldn’t load the Instagram feed</Box>
           <Box sx={{ color: 'text.secondary', lineHeight: 1.8 }}>
             {error}
             <br />

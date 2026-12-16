@@ -20,7 +20,7 @@ export default function HowItWorks({ features }: HowItWorksProps) {
     <ol className="club-how-it-works" aria-label="Your first session in 3 steps">{features.map((step, index) => <motion.li key={step.title} className="club-step-note"
       initial={false} whileInView={reduced ? undefined : { opacity: [0.75, 1], y: [12, 0] }} viewport={{ once: true, amount: .2 }} transition={{ duration: .5, delay: index * .06, ease: [.22, 1, .36, 1] }}>
       <div className="club-step-paper">
-        <Pin className="club-step-pin" size={24} strokeWidth={1.6} aria-hidden="true" />
+        <Pin className="club-step-pin" size={24} strokeWidth={2.25} aria-hidden="true" />
         <span className="club-step-number" aria-hidden="true">{String(index + 1).padStart(2, '0')}</span>
         <h3>{step.title}</h3><p>{step.description}</p>
       </div>

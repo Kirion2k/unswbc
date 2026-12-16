@@ -34,24 +34,24 @@ const DEFAULT_ITEMS: LiquidNavItem[] = [
 ];
 const PAD = 14;
 const NIMBUS_CSS = `
-.nimbus-nav{--n-tint:rgba(255,255,255,.14);--n-fg:#0b132b;--n-fg-soft:rgba(11,19,43,.72);--n-rim:rgba(255,255,255,.7);position:relative;display:inline-flex;align-items:center;gap:2px;padding:6px;border-radius:999px;isolation:isolate;font-family:ui-sans-serif,-apple-system,"SF Pro Text","Segoe UI",system-ui,sans-serif;-webkit-font-smoothing:antialiased;user-select:none;-webkit-tap-highlight-color:transparent}
-.nimbus-nav[data-tone=dark]{--n-tint:rgba(10,18,40,.26);--n-fg:#f1f7ff;--n-fg-soft:rgba(241,247,255,.8);--n-rim:rgba(255,255,255,.34)}
+.nimbus-nav{--n-tint:rgba(255,255,255,.14);--n-fg:oklch(19.44% 0.0498 267.7);--n-fg-soft:rgba(11,19,43,.72);--n-rim:rgba(255,255,255,.7);position:relative;display:inline-flex;align-items:center;gap:2px;padding:6px;border-radius:999px;isolation:isolate;font-family:ui-sans-serif,-apple-system,"SF Pro Text","Segoe UI",system-ui,sans-serif;-webkit-font-smoothing:antialiased;user-select:none;-webkit-tap-highlight-color:transparent}
+.nimbus-nav[data-tone=dark]{--n-tint:rgba(10,18,40,.26);--n-fg:oklch(97.39% 0.0125 255.5);--n-fg-soft:rgba(241,247,255,.8);--n-rim:rgba(255,255,255,.34)}
 .nimbus-glass{position:absolute;inset:0;border-radius:inherit;z-index:-2;overflow:hidden;background:var(--n-tint);-webkit-backdrop-filter:blur(6px) saturate(1.2);backdrop-filter:blur(6px) saturate(1.2);box-shadow:inset 0 1px 1px var(--n-rim),inset 0 0 0 1px rgba(255,255,255,.2),0 12px 32px -14px rgba(0,40,90,.35),0 2px 6px rgba(0,40,90,.08)}
 .nimbus-water{position:absolute;left:-14px;top:-14px;z-index:-1;pointer-events:none;max-width:none}
 .nimbus-nav[data-gl=off] .nimbus-water{display:none}
-.nimbus-drop{display:none;position:absolute;top:6px;bottom:6px;left:0;border-radius:999px;z-index:-1;pointer-events:none;background:radial-gradient(120% 140% at 30% 0%,rgba(255,255,255,.75),rgba(255,255,255,0) 55%),rgba(255,255,255,.38);box-shadow:inset 0 1px 1px rgba(255,255,255,.95),inset 0 -2px 6px rgba(0,162,255,.22),inset 0 0 0 1px rgba(255,255,255,.55),0 6px 16px -6px rgba(0,70,140,.3)}
-.nimbus-nav[data-tone=dark] .nimbus-drop{background:linear-gradient(150deg,rgba(225,242,255,.24),rgba(110,180,235,.13));box-shadow:inset 0 1px 1px rgba(225,242,255,.45),inset 0 0 0 1px rgba(210,235,255,.2),0 6px 16px -6px rgba(0,0,0,.35)}
+.nimbus-drop{display:none;position:absolute;top:6px;bottom:6px;left:0;border-radius:999px;z-index:-1;pointer-events:none;background:radial-gradient(120% 140% at 30% 0% in oklch,rgba(255,255,255,.75),rgba(255,255,255,0) 55%),rgba(255,255,255,.38);box-shadow:inset 0 1px 1px rgba(255,255,255,.95),inset 0 -2px 6px rgba(0,162,255,.22),inset 0 0 0 1px rgba(255,255,255,.55),0 6px 16px -6px rgba(0,70,140,.3)}
+.nimbus-nav[data-tone=dark] .nimbus-drop{background:linear-gradient(150deg in oklch,rgba(225,242,255,.24),rgba(110,180,235,.13));box-shadow:inset 0 1px 1px rgba(225,242,255,.45),inset 0 0 0 1px rgba(210,235,255,.2),0 6px 16px -6px rgba(0,0,0,.35)}
 .nimbus-nav[data-gl=off] .nimbus-drop{display:block}
 .nimbus-item{position:relative;z-index:1;display:inline-flex;align-items:center;justify-content:center;gap:8px;height:42px;padding:0 16px;border:0;border-radius:999px;background:none;color:var(--n-fg-soft);font-family:inherit;font-weight:500;font-size:14px;line-height:1;letter-spacing:-.01em;text-decoration:none;cursor:pointer;transition:color .2s}
 .nimbus-item:hover,.nimbus-item[aria-current=page]{color:var(--n-fg);text-decoration:none}
-.nimbus-item:focus-visible{outline:2px solid #00a2ff;outline-offset:2px}
+.nimbus-item:focus-visible{outline:2px solid oklch(68.91% 0.1750 245.4);outline-offset:2px}
 .nv-ico{position:relative;display:inline-flex;flex:none}.nv-ico svg{transition:transform .45s cubic-bezier(.3,1.6,.5,1)}
 .nimbus-item[aria-current=page] .nv-ico svg{transform:translateY(-1px) scale(1.08)}.nv-door{fill:transparent}
 .nv-ico[data-fx=pop] svg{animation:nvPop .5s cubic-bezier(.3,1.6,.5,1) both}
 @keyframes nvPop{0%{transform:scale(.72)}60%{transform:scale(1.2)}100%{transform:translateY(-1px) scale(1.08)}}
 .nv-ico[data-fx=plane] svg{animation:nvPlane 1.15s cubic-bezier(.55,0,.3,1) both}
 @keyframes nvPlane{0%{transform:none}12%{transform:translate(-3px,2px) rotate(7deg)}42%{transform:translate(64px,-26px) rotate(-24deg) scale(.9);opacity:0}43%{transform:translate(-60px,16px) rotate(-12deg) scale(.9);opacity:0}58%{opacity:1}80%{transform:translate(3px,-1px) rotate(2deg)}100%{transform:translateY(-1px) scale(1.08)}}
-.nv-ico[data-fx=plane]::after{content:"";position:absolute;left:55%;top:48%;height:2px;width:46px;border-radius:2px;transform-origin:0 50%;background:linear-gradient(90deg,transparent,rgba(255,255,255,.95));animation:nvTrail 1.15s ease-out both;pointer-events:none}
+.nv-ico[data-fx=plane]::after{content:"";position:absolute;left:55%;top:48%;height:2px;width:46px;border-radius:2px;transform-origin:0 50%;background:linear-gradient(90deg in oklch,transparent,rgba(255,255,255,.95));animation:nvTrail 1.15s ease-out both;pointer-events:none}
 @keyframes nvTrail{0%,8%{opacity:0;transform:rotate(-22deg) scaleX(0)}30%{opacity:.9;transform:rotate(-22deg) scaleX(1)}55%,100%{opacity:0;transform:rotate(-22deg) translateX(30px) scaleX(.2)}}
 .nv-ico[data-fx=drop] svg{animation:nvDrop .95s cubic-bezier(.4,0,.3,1) both;transform-origin:50% 100%}
 @keyframes nvDrop{0%{transform:translateY(-1px)}26%{transform:translateY(-13px) scale(.88,1.12)}46%{transform:translateY(3px) scale(1.3,.68)}62%{transform:translateY(-3px) scale(.92,1.08)}80%{transform:translateY(0) scale(1.04,.97)}100%{transform:translateY(-1px) scale(1.08)}}
@@ -63,18 +63,20 @@ const NIMBUS_CSS = `
 @keyframes nvSpin{0%{transform:perspective(80px) rotateY(0)}100%{transform:perspective(80px) rotateY(360deg) translateY(-1px) scale(1.08)}}
 .nv-ico[data-fx=glow] svg{animation:nvHop .8s cubic-bezier(.3,1.4,.5,1) both;transform-origin:50% 100%}
 @keyframes nvHop{0%{transform:none}30%{transform:translateY(-5px) scale(1.04,.96)}55%{transform:translateY(0) scale(1.12,.88)}75%{transform:translateY(-2px) scale(.98,1.04)}100%{transform:translateY(-1px) scale(1.08)}}
-.nv-ico[data-fx=glow] .nv-door{animation:nvDoor 1.3s ease both}@keyframes nvDoor{0%{fill:transparent}30%{fill:#fff3a8}100%{fill:rgba(126,232,255,.6)}}
+.nv-ico[data-fx=glow] .nv-door{animation:nvDoor 1.3s ease both}@keyframes nvDoor{0%{fill:transparent}30%{fill:oklch(95.66% 0.0949 100.2)}100%{fill:rgba(126,232,255,.6)}}
 .nv-ico[data-fx=wave] svg{animation:nvWave .9s ease-in-out both;transform-origin:50% 92%}
 @keyframes nvWave{0%{transform:none}20%{transform:rotate(-15deg)}40%{transform:rotate(12deg)}60%{transform:rotate(-8deg)}80%{transform:rotate(4deg)}100%{transform:translateY(-1px) scale(1.08)}}
 .nimbus-nav[data-compact=true] .nimbus-item{padding:0 13px}.nimbus-nav[data-compact=true] .nimbus-label{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
 @media(max-width:520px){.nimbus-nav:not([data-compact=false]) .nimbus-item{padding:0 13px}.nimbus-nav:not([data-compact=false]) .nimbus-label{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}}
 @media(prefers-reduced-motion:reduce){.nv-ico svg,.nv-ico::before,.nv-ico::after,.nv-door{animation:none!important;transition:none}}
-@media(prefers-reduced-transparency:reduce){.nimbus-glass{background:var(--club-surface,#fff);backdrop-filter:none!important;-webkit-backdrop-filter:none!important}.nimbus-nav[data-tone=dark] .nimbus-glass{background:var(--club-surface,#162235)}}
+@media(prefers-reduced-transparency:reduce){.nimbus-glass{background:var(--club-surface,oklch(100% 0 0));backdrop-filter:none!important;-webkit-backdrop-filter:none!important}.nimbus-nav[data-tone=dark] .nimbus-glass{background:var(--club-surface,oklch(25.08% 0.0401 259.3))}}
 /* Keep the navigation centered, with room around its first and last items. */
 .nimbus-nav.club-liquid-nav{--n-tint:var(--club-nav-scrolled);padding:6px 16px;gap:2px;font-family:'Geist',system-ui,sans-serif}
 .club-liquid-nav .nimbus-glass{inset:0;box-shadow:inset 0 0 0 1px var(--n-rim),0 6px 18px -10px rgba(0,40,90,.28)}
 .club-liquid-nav .nimbus-item{--n-item-pad:16px;height:44px;min-height:44px;gap:8px;padding:0 var(--n-item-pad);font-size:14px;line-height:1;font-weight:500;letter-spacing:-.01em;white-space:nowrap}
 .club-liquid-nav .nimbus-item[aria-current=page]{font-weight:700}
+.club-liquid-nav .nimbus-item .lucide{stroke-width:1.9}
+.club-liquid-nav .nimbus-item[aria-current=page] .lucide{stroke-width:2.25}
 .club-liquid-nav .nimbus-item[data-first]{margin-left:-15px;padding-inline:calc(var(--n-item-pad) + 7.5px)}
 .club-liquid-nav .nimbus-item[data-last]{margin-right:-15px;padding-inline:calc(var(--n-item-pad) + 7.5px)}
 .club-liquid-nav .nimbus-item[data-first][data-last]{padding-inline:calc(var(--n-item-pad) + 15px)}

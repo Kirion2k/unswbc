@@ -183,9 +183,9 @@
 
     <style>
       #initial-loader {
-        --il-bg: #f8f9fc;
-        --il-ink: #1c3c6f;
-        --il-muted: #66758c;
+        --il-bg: oklch(98.22% 0.0041 271.4);
+        --il-ink: oklch(36.12% 0.0961 259.4);
+        --il-muted: oklch(55.86% 0.0401 258.8);
         --il-line: rgba(28,60,111,.15);
         --il-court: rgba(28,60,111,.035);
         --il-cycle: 2.8s;
@@ -203,9 +203,9 @@
         transition: opacity 320ms ease;
       }
       [data-theme="dark"] #initial-loader {
-        --il-bg: #0c1422;
-        --il-ink: #d8e8ff;
-        --il-muted: #98abc7;
+        --il-bg: oklch(19.12% 0.0311 261.1);
+        --il-ink: oklch(92.61% 0.0357 257.4);
+        --il-muted: oklch(73.60% 0.0459 258.0);
         --il-line: rgba(169,202,255,.2);
         --il-court: rgba(169,202,255,.04);
       }
@@ -247,10 +247,10 @@
         width: 16px;
         transform: translateX(-50%);
         border: 1px solid var(--il-line);
-        border-top: 2px solid currentColor;
-        background: repeating-linear-gradient(0deg, transparent 0 7px, var(--il-line) 7px 8px), repeating-linear-gradient(90deg, transparent 0 7px, var(--il-line) 7px 8px);
+        border-top: 2px solid color-mix(in oklch, currentColor 85%, transparent);
+        background: repeating-linear-gradient(0deg in oklch, transparent 0 7px, var(--il-line) 7px 8px), repeating-linear-gradient(90deg in oklch, transparent 0 7px, var(--il-line) 7px 8px);
       }
-      .il-net::after { content: ""; position: absolute; left: 50%; top: -4px; bottom: -5px; border-left: 2px solid currentColor; }
+      .il-net::after { content: ""; position: absolute; left: 50%; top: -4px; bottom: -5px; border-left: 2px solid color-mix(in oklch, currentColor 85%, transparent); }
       .il-floor { position: absolute; left: 8px; right: 8px; bottom: 4px; height: 1px; background: var(--il-line); }
       .il-flight { position: absolute; left: 62px; bottom: 62px; width: 20px; height: 20px; animation: il-cross-court var(--il-cycle) linear infinite; }
       .il-shuttle-wrap { width: 20px; height: 20px; animation: il-flight-arc 1.4s cubic-bezier(.33,0,.67,1) infinite; }

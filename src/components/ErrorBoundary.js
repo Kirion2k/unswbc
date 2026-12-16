@@ -16,7 +16,7 @@ export default class ErrorBoundary extends React.Component {
   render() {
     if (!this.state.failed) return this.props.children;
     return (
-      <Box role="alert" sx={{ minHeight: '100vh', display: 'grid', placeItems: 'center', textAlign: 'center', p: 3, bgcolor: 'background.default' }}>
+      <Box role="alert" sx={{ minHeight: '100dvh', display: 'grid', placeItems: 'center', textAlign: 'center', p: 3, bgcolor: 'background.default' }}>
         <Box>
           <Typography variant="h4" component="h1" gutterBottom>Something went wrong</Typography>
           <Typography color="text.secondary" sx={{ mb: 3 }}>The problem has been reported. Reloading usually fixes it.</Typography>

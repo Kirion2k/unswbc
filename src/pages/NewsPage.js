@@ -1,3 +1,4 @@
+import { IconSwap } from '../components/ui/icon-swap';
 import PageContentSurface from '../components/PageContentSurface';
 import React, { useState, useEffect, useRef } from 'react';
 import { Box, Container, IconButton, Skeleton, Typography } from '@mui/material';
@@ -150,7 +151,7 @@ function PostModal({ post, onClose }) {
           overflow: 'hidden',
           maxWidth: 900,
           width: '100%',
-          maxHeight: '90vh',
+          maxHeight: '90dvh',
           display: 'flex',
           flexDirection: 'row',
         }}
@@ -166,7 +167,7 @@ function PostModal({ post, onClose }) {
             display: 'flex',
             alignItems: 'center',
             justifyContent: 'center',
-            maxHeight: '90vh',
+            maxHeight: '90dvh',
           }}
         >
           <AnimatePresence mode="wait">
@@ -185,13 +186,13 @@ function PostModal({ post, onClose }) {
                   muted={muted}
                   loop
                   playsInline
-                  style={{ width: '100%', maxHeight: '90vh', objectFit: 'contain', display: 'block' }}
+                  style={{ width: '100%', maxHeight: '90dvh', objectFit: 'contain', display: 'block' }}
                 />
               ) : (
                 <img
                   src={slide.image}
                   alt=""
-                  style={{ width: '100%', maxHeight: '90vh', objectFit: 'contain', display: 'block' }}
+                  style={{ width: '100%', maxHeight: '90dvh', objectFit: 'contain', display: 'block' }}
                 />
               )}
             </motion.div>
@@ -236,7 +237,7 @@ function PostModal({ post, onClose }) {
               sx={{ position: 'absolute', bottom: total > 1 ? 34 : 12, right: 12, bgcolor: 'rgba(0,0,0,0.55)', color: 'white', '&:hover': { bgcolor: 'rgba(0,0,0,0.75)' } }}
               size="small"
             >
-              {muted ? <VolumeOffIcon fontSize="small" /> : <VolumeUpIcon fontSize="small" />}
+              <IconSwap active={muted}><VolumeUpIcon fontSize="small" /><VolumeOffIcon fontSize="small" /></IconSwap>
             </IconButton>
           )}
         </Box>
@@ -245,7 +246,7 @@ function PostModal({ post, onClose }) {
         <Box sx={{ display: { xs: 'none', md: 'flex' }, flexDirection: 'column', flex: 1, overflow: 'hidden' }}>
           {/* Header */}
           <Box sx={{ display: 'flex', alignItems: 'center', gap: 1.5, p: 2, borderBottom: '1px solid rgba(0,0,0,0.1)' }}>
-            <Box sx={{ width: 34, height: 34, borderRadius: '50%', bgcolor: '#1c3c6f', display: 'grid', placeItems: 'center', flex: '0 0 auto' }}>
+            <Box sx={{ width: 34, height: 34, borderRadius: '50%', bgcolor: 'oklch(36.12% 0.0961 259.4)', display: 'grid', placeItems: 'center', flex: '0 0 auto' }}>
               <img src={logo} alt="UNSWBC" style={{ height: 18, objectFit: 'contain' }} />
             </Box>
             <Typography sx={{ fontWeight: 800, fontSize: '0.9rem' }}>unswbadminton</Typography>
@@ -259,7 +260,7 @@ function PostModal({ post, onClose }) {
           {/* Caption */}
           <Box sx={{ flex: 1, overflowY: 'auto', p: 2.5 }}>
             {post.caption ? (
-              <Typography sx={{ color: '#262626', lineHeight: 1.8, fontSize: '0.88rem', whiteSpace: 'pre-line' }}>
+              <Typography sx={{ color: 'oklch(26.86% 0 0)', lineHeight: 1.8, fontSize: '0.88rem', whiteSpace: 'pre-line' }}>
                 {post.caption}
               </Typography>
             ) : (
@@ -278,7 +279,7 @@ function PostModal({ post, onClose }) {
               variant="contained"
               size="small"
               startIcon={<InstagramIcon sx={{ fontSize: '16px !important' }} />}
-              sx={{ bgcolor: '#1c3c6f', color: 'white', fontWeight: 800, fontSize: '0.8rem', '&:hover': { bgcolor: '#123456' } }}
+              sx={{ bgcolor: 'oklch(36.12% 0.0961 259.4)', color: 'white', fontWeight: 800, fontSize: '0.8rem', '&:hover': { bgcolor: 'oklch(31.92% 0.0725 251.2)' } }}
             >
               Open on Instagram
             </MagneticButton>
@@ -330,7 +331,7 @@ function NewsPage() {
   const displayed  = tab === 'posts' ? imagePosts : reelPosts;
 
   return (
-    <Box sx={{ bgcolor: '#f8f9fa' }}>
+    <Box sx={{ bgcolor: 'oklch(98.16% 0.0017 247.8)' }}>
       <PageHero
         imageSrc="/optimized/unsw-8.jpg"
         imageAlt="UNSW Badminton Club Instagram"
@@ -361,7 +362,7 @@ function NewsPage() {
                   width: { xs: 56, md: 72 },
                   height: { xs: 56, md: 72 },
                   borderRadius: '50%',
-                  bgcolor: '#1c3c6f',
+                  bgcolor: 'oklch(36.12% 0.0961 259.4)',
                   display: 'grid',
                   placeItems: 'center',
                   border: '3px solid rgba(28,60,111,0.2)',
@@ -376,7 +377,7 @@ function NewsPage() {
                 )}
               </Box>
               <Box>
-                <Typography sx={{ fontWeight: 900, fontSize: { xs: '1rem', md: '1.15rem' }, color: '#0f172a' }}>
+                <Typography sx={{ fontWeight: 900, fontSize: { xs: '1rem', md: '1.15rem' }, color: 'oklch(20.77% 0.0398 265.8)' }}>
                   UNSW Badminton Club
                 </Typography>
                 <Typography sx={{ color: 'text.secondary', fontSize: '0.88rem', mt: 0.25 }}>
@@ -405,7 +406,7 @@ function NewsPage() {
                 rel="noopener noreferrer"
                 variant="contained"
                 startIcon={<InstagramIcon />}
-                sx={{ bgcolor: '#1c3c6f', color: 'white', fontWeight: 900, whiteSpace: 'nowrap', '&:hover': { bgcolor: '#123456' } }}
+                sx={{ bgcolor: 'oklch(36.12% 0.0961 259.4)', color: 'white', fontWeight: 900, whiteSpace: 'nowrap', '&:hover': { bgcolor: 'oklch(31.92% 0.0725 251.2)' } }}
               >
                 Follow
               </MagneticButton>
@@ -427,7 +428,7 @@ function NewsPage() {
                   py: 1.5,
                   cursor: 'pointer',
                   position: 'relative',
-                  borderTop: tab === key ? '2px solid #1c3c6f' : '2px solid transparent',
+                  borderTop: tab === key ? '2px solid var(--club-accent-line-hover)' : '2px solid transparent',
                   mt: '-1px',
                   transition: 'border-color 0.2s',
                 }}
@@ -438,7 +439,7 @@ function NewsPage() {
                     fontSize: '0.82rem',
                     letterSpacing: '0.08em',
                     textTransform: 'uppercase',
-                    color: tab === key ? '#1c3c6f' : 'text.secondary',
+                    color: tab === key ? 'oklch(36.12% 0.0961 259.4)' : 'text.secondary',
                     transition: 'color 0.2s',
                   }}
                 >
@@ -464,7 +465,7 @@ function NewsPage() {
                   rel="noopener noreferrer"
                   variant="contained"
                   startIcon={<InstagramIcon />}
-                  sx={{ bgcolor: '#1c3c6f', color: 'white', fontWeight: 900, '&:hover': { bgcolor: '#123456' } }}
+                  sx={{ bgcolor: 'oklch(36.12% 0.0961 259.4)', color: 'white', fontWeight: 900, '&:hover': { bgcolor: 'oklch(31.92% 0.0725 251.2)' } }}
                 >
                   Open Instagram
                 </MagneticButton>

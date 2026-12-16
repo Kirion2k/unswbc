@@ -148,7 +148,7 @@ export default function InstagramNewsFeed({
                     opacity: 0,
                     transition: 'opacity 220ms ease',
                     background:
-                      'linear-gradient(to top, rgba(2,6,23,0.85), rgba(2,6,23,0.10))',
+                      'linear-gradient(to top in oklch, rgba(2,6,23,0.85), rgba(2,6,23,0.10))',
                     display: 'flex',
                     flexDirection: 'column',
                     justifyContent: 'flex-end',
@@ -185,7 +185,7 @@ export default function InstagramNewsFeed({
                     size="small"
                     label="Instagram"
                     icon={<InstagramIcon />}
-                    sx={{ bgcolor: 'rgba(28,60,111,0.10)', color: '#1c3c6f', fontWeight: 800 }}
+                    sx={{ bgcolor: 'rgba(28,60,111,0.10)', color: 'var(--club-accent)', fontWeight: 800 }}
                   />
                   {post?.date ? (
                     <Typography variant="body2" sx={{ color: 'text.secondary' }}>
@@ -262,7 +262,7 @@ export default function InstagramNewsFeed({
           ) : null}
 
           <Stack direction="row" spacing={1} alignItems="center" sx={{ mt: 2 }}>
-            <InstagramIcon sx={{ color: '#1c3c6f' }} />
+            <InstagramIcon sx={{ color: 'var(--club-accent)' }} />
             {active?.date ? (
               <Typography sx={{ color: 'text.secondary', fontWeight: 700 }}>
                 {active.date}

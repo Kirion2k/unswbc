@@ -172,7 +172,7 @@ function TrainingsPage() {
                     py: 1.75,
                     fontSize: '1rem',
                     '&:hover': {
-                      borderColor: 'var(--club-accent)',
+                      borderColor: 'var(--club-accent-line-hover)',
                       bgcolor: 'var(--club-tint)',
                     },
                   }}

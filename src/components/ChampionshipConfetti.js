@@ -7,7 +7,7 @@ const pieces = Array.from({ length: 20 }, (_, index) => ({
   '--confetti-y': `${180 + (index % 5) * 48}px`,
   '--confetti-turn': `${(index % 2 ? 1 : -1) * (150 + index * 29)}deg`,
   '--confetti-delay': `${(index % 6) * 45}ms`,
-  '--confetti-colour': ['#a9caff', '#c8a55c', '#7da3d8'][index % 3],
+  '--confetti-colour': ['oklch(83.36% 0.0829 259.8)', 'oklch(73.81% 0.1008 84.3)', 'oklch(70.80% 0.0886 256.8)'][index % 3],
 }));
 
 export default function ChampionshipConfetti() {

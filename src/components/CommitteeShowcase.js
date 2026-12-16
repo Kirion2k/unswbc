@@ -23,9 +23,9 @@ export default function CommitteeShowcase() {
         const Icon = role.icon;
         return <button key={role.title} type="button" className="committee-role" aria-pressed={active === index} aria-controls={`${id}-photo`} onClick={() => setActive(index)} onFocus={() => setActive(index)} onPointerEnter={event => { if (event.pointerType === 'mouse') setActive(index); }}>
           {active === index && <motion.span className="committee-role-selection" layoutId={`${id}-selection`} transition={reduced ? { duration: 0 } : { type: 'spring', stiffness: 320, damping: 34 }} aria-hidden="true" />}
-          <span className="committee-role-icon"><Icon size={21} strokeWidth={1.6} aria-hidden="true" /></span>
+          <span className="committee-role-icon"><Icon size={21} strokeWidth={2.25} aria-hidden="true" /></span>
           <span className="committee-role-copy"><span className="committee-role-title">{role.title}</span><span className="committee-role-description">{role.description}</span></span>
-          <ArrowUpRight className="committee-role-arrow" size={20} strokeWidth={1.6} aria-hidden="true" />
+          <ArrowUpRight className="committee-role-arrow" size={20} strokeWidth={2.25} aria-hidden="true" />
         </button>;
       })}
     </div>

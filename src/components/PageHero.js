@@ -25,7 +25,7 @@ export default function PageHero({
       sx={{
         position: 'relative',
         width: '100%',
-        minHeight: '100svh',
+        minHeight: '100dvh',
         bgcolor: 'black',
         overflow: 'hidden',
       }}
@@ -55,7 +55,7 @@ export default function PageHero({
           position: 'absolute',
           inset: 0,
           background:
-            'radial-gradient(1200px 600px at 50% 30%, rgba(28,60,111,0.14), rgba(0,0,0,0.34)), linear-gradient(to bottom, rgba(0,0,0,0.34), rgba(0,0,0,0.56))',
+            'radial-gradient(1200px 600px at 50% 30% in oklch, rgba(28,60,111,0.14), rgba(0,0,0,0.34)), linear-gradient(to bottom in oklch, rgba(0,0,0,0.34), rgba(0,0,0,0.56))',
         }}
       />
 
@@ -63,7 +63,7 @@ export default function PageHero({
         sx={{
           position: 'relative',
           zIndex: 1,
-          minHeight: '100svh',
+          minHeight: '100dvh',
           display: 'flex',
           alignItems: 'center',
           pt: { xs: 9, sm: 10, md: 12 },
@@ -85,7 +85,7 @@ export default function PageHero({
               >
                 <LetterAnimation text={title || ''} delay={0.2} staggerDelay={0.03} />{' '}
                 {highlight ? (
-                  <Box component="span" sx={{ color: '#a9caff' }}>
+                  <Box component="span" sx={{ color: 'oklch(83.36% 0.0829 259.8)' }}>
                     <LetterAnimation text={highlight} delay={0.4} staggerDelay={0.03} />
                   </Box>
                 ) : null}

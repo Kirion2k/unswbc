@@ -18,7 +18,7 @@ export default function ThemeToggle() {
         '&::before': {
           content: '""', position: 'absolute', top: 4, left: 4, width: 37, height: 36, borderRadius: '999px', zIndex: -1,
           transform: dark ? 'translateX(41px)' : 'translateX(0)',
-          background: 'linear-gradient(145deg, rgba(255,255,255,.36), rgba(169,202,255,.12)), var(--club-surface)',
+          background: 'linear-gradient(145deg in oklch, rgba(255,255,255,.36), rgba(169,202,255,.12)), var(--club-surface)',
           boxShadow: 'inset 0 1px 1px var(--club-glass-edge), 0 2px 7px rgba(0,40,90,.12)',
           transition: 'transform 350ms cubic-bezier(.22,1,.36,1)',
         },

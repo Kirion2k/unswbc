@@ -82,13 +82,13 @@ const FAQTabButtons = ({ categories, selected, setSelected }) => (
             whiteSpace: 'nowrap',
             borderRadius: 14,
             minHeight: 44,
-            border: `1.5px solid ${isSelected ? '#1c3c6f' : 'var(--club-line)'}`,
+            border: `1.5px solid ${isSelected ? 'var(--club-accent-line)' : 'var(--club-line)'}`,
             padding: '0.5rem 0.875rem',
             fontSize: '0.875rem',
             fontWeight: 600,
             cursor: 'pointer',
             backgroundColor: 'var(--club-tint)',
-            color: isSelected ? 'white' : 'var(--club-muted)',
+            color: isSelected ? 'var(--club-action-ink)' : 'var(--club-muted)',
             transition: 'color 0.3s, border-color 0.3s',
             fontFamily: 'inherit',
           }}
@@ -106,7 +106,7 @@ const FAQTabButtons = ({ categories, selected, setSelected }) => (
                   position: 'absolute',
                   inset: 0,
                   zIndex: 0,
-                  backgroundColor: '#1c3c6f',
+                  backgroundColor: 'var(--club-accent)',
                   backgroundImage: 'var(--club-button-sheen)',
                 }}
               />
@@ -207,6 +207,7 @@ const FAQItem = ({ question, answer }) => {
           style={{ flexShrink: 0 }}
         >
           <Plus
+            strokeWidth={2.25}
             size="1.25rem"
             color={isOpen ? 'var(--club-accent)' : 'var(--club-muted)'}
             style={{ transition: 'color 0.2s', display: 'block' }}

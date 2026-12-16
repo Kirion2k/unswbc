@@ -130,8 +130,8 @@ function HomePage() {
         sx={{
           position: 'relative',
           width: '100%',
-          minHeight: '100svh',
-          bgcolor: '#0a1628',
+          minHeight: '100dvh',
+          bgcolor: 'oklch(19.98% 0.0403 258.3)',
           overflow: 'hidden',
           display: 'flex',
           alignItems: 'center',
@@ -169,7 +169,7 @@ function HomePage() {
           sx={{
             position: 'absolute',
             inset: '-4%',
-            background: 'linear-gradient(135deg, rgba(10,22,40,0.82) 0%, rgba(28,60,111,0.3) 50%, rgba(10,22,40,0.78) 100%)',
+            background: 'linear-gradient(135deg in oklch, rgba(10,22,40,0.82) 0%, rgba(28,60,111,0.3) 50%, rgba(10,22,40,0.78) 100%)',
             backgroundSize: '200% 200%',
             animation: prefersReducedMotion ? 'none' : `${gradientShift} 15s ease infinite`,
             animationPlayState: heroActive ? 'running' : 'paused',
@@ -192,7 +192,7 @@ function HomePage() {
             width: { xs: '90vw', md: 600 },
             height: { xs: '60vw', md: 600 },
             borderRadius: '50%',
-            background: 'radial-gradient(circle, rgba(28,60,111,0.35) 0%, transparent 70%)',
+            background: 'radial-gradient(circle in oklch, rgba(28,60,111,0.35) 0%, transparent 70%)',
             pointerEvents: 'none',
           }}
         />
@@ -200,7 +200,7 @@ function HomePage() {
         <Container
           sx={{
             position: 'relative', zIndex: 1,
-            minHeight: '100svh',
+            minHeight: '100dvh',
             display: 'grid', alignItems: 'center',
             gridTemplateColumns: { xs: 'minmax(0, 1fr)', md: 'minmax(0, 1fr) minmax(0, 1fr)' },
             pt: { xs: 12, md: 14 }, pb: { xs: 4, md: 6 },
@@ -243,7 +243,7 @@ function HomePage() {
               <MorphingText
                 texts={['HERE', 'NOW', 'TODAY', 'TOGETHER']}
                 active={heroActive}
-                sx={{ color: '#5ba3f5' }}
+                sx={{ color: 'oklch(70.47% 0.1411 253.1)' }}
               />
             </Typography>
 
@@ -276,7 +276,7 @@ function HomePage() {
                 to="/sessions"
                 sx={{
                   bgcolor: 'rgba(255,255,255,0.84)',
-                  color: '#0a1628',
+                  color: 'oklch(19.98% 0.0403 258.3)',
                   fontWeight: 800,
                   px: 4,
                   py: 1.5,
@@ -299,7 +299,7 @@ function HomePage() {
                   px: 4,
                   py: 1.5,
                   fontSize: '1rem',
-                  '&:hover': { borderColor: 'white', bgcolor: 'rgba(255,255,255,0.12)' },
+                  '&:hover': { borderColor: 'rgb(255 255 255 / 0.9)', bgcolor: 'rgba(255,255,255,0.12)' },
                 }}
               >
                 About Us &rarr;
@@ -484,7 +484,7 @@ function HomePage() {
               variant="outlined"
               size="small"
               startIcon={<InstagramIcon />}
-              sx={{ fontWeight: 800, borderColor: '#1c3c6f', color: 'var(--club-accent)', '&:hover': { borderColor: '#123456', bgcolor: 'var(--club-tint)' } }}
+              sx={{ fontWeight: 800, borderColor: 'var(--club-accent-line)', color: 'var(--club-accent)', '&:hover': { borderColor: 'var(--club-accent-line-hover)', bgcolor: 'var(--club-tint)' } }}
             >
               @unswbadminton
             </MagneticButton>
@@ -611,7 +611,7 @@ function HomePage() {
       <Box
         sx={{
           py: { xs: 8, md: 10 },
-          background: 'linear-gradient(180deg, var(--club-section-tint), var(--club-canvas))',
+          background: 'linear-gradient(180deg in oklch, var(--club-section-tint), var(--club-canvas))',
           position: 'relative',
           overflow: 'hidden',
           textAlign: 'center',

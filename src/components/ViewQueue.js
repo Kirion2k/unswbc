@@ -34,7 +34,7 @@ function ViewQueue() {
             </Typography>
             <Box
               sx={{
-                height: { xs: '70vh', md: '75vh' },
+                height: { xs: '70dvh', md: '75dvh' },
                 border: '1px solid rgba(15, 23, 42, 0.12)',
                 borderRadius: 3,
                 overflow: 'hidden',

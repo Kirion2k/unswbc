@@ -20,8 +20,8 @@ export default function LogoMarquee({ logos, speed = 30 }) {
         width: '100%',
         '--club-partner-shadow': (theme) => theme.palette.mode === 'dark' ? 'drop-shadow(0 0 1px rgba(255,255,255,0.5)) drop-shadow(0 0 3px rgba(255,255,255,0.1))' : 'none',
         py: 1,
-        maskImage: 'linear-gradient(to right, transparent, black 10%, black 90%, transparent)',
-        WebkitMaskImage: 'linear-gradient(to right, transparent, black 10%, black 90%, transparent)',
+        maskImage: 'var(--club-carousel-mask)',
+        WebkitMaskImage: 'var(--club-carousel-mask)',
       }}
     >
       <Box

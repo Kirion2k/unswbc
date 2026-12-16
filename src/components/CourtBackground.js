@@ -52,7 +52,7 @@ export default function CourtBackground({ surfaceRef }) {
       return [x + dx / Math.max(1, distance) * force, y + dy / Math.max(1, distance) * force];
     };
     const draw = () => {
-      ctx.fillStyle = dark ? '#0c1422' : '#f8f9fa';
+      ctx.fillStyle = dark ? 'oklch(19.12% 0.0311 261.1)' : 'oklch(98.16% 0.0017 247.8)';
       ctx.fillRect(0, 0, width, height);
       ctx.save();
       ctx.translate(offsetX, offsetY);
@@ -137,14 +137,14 @@ export default function CourtBackground({ surfaceRef }) {
 
   return (
     <Box aria-hidden="true" data-court-background sx={{ position: 'absolute', inset: 0, pointerEvents: 'none', overflow: 'clip', zIndex: 0 }}>
-      <Box sx={{ position: 'sticky', top: 0, height: '100svh', width: '100%' }}>
+      <Box sx={{ position: 'sticky', top: 0, height: '100dvh', width: '100%' }}>
         <Box component="svg" viewBox={`0 0 ${WIDTH} ${HEIGHT}`} preserveAspectRatio="xMaxYMid slice" sx={{ width: '100%', height: '100%', position: 'absolute', inset: 0 }}>
           <path d={`${path(outline)}Z`} fill={`rgba(${ink},.018)`} />
           {markings.map(({ points, tone, width }, i) => <path key={i} d={path(points)} stroke={`rgb(${ink})`} strokeOpacity={tone * intensity} strokeWidth={width} fill="none" />)}
         </Box>
         {interactive && <canvas ref={canvasRef} style={{ position: 'absolute', inset: 0, width: '100%', height: '100%', opacity: 0 }} />}
       </Box>
-      <Box sx={{ position: 'absolute', bottom: 0, left: 0, right: 0, height: '6rem', background: 'linear-gradient(transparent, var(--club-canvas))' }} />
+      <Box sx={{ position: 'absolute', bottom: 0, left: 0, right: 0, height: '6rem', background: 'linear-gradient(in oklch, transparent, var(--club-canvas))' }} />
     </Box>
   );
 }

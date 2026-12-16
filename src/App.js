@@ -51,7 +51,7 @@ export function AnimatedRoutes() {
 function App() {
   return (
     <Router>
-      <div className="App" style={{ display: 'flex', flexDirection: 'column', minHeight: '100vh' }}>
+      <div className="App" style={{ display: 'flex', flexDirection: 'column', minHeight: '100dvh' }}>
         <Header />
         <main style={{ flex: 1, overflowX: 'clip' }}>
           <ScrollToTop />

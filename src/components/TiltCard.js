@@ -47,7 +47,7 @@ export default function TiltCard({
           aria-hidden="true"
           style={{
             position: 'absolute', inset: 0,
-            background: `radial-gradient(circle, ${glowColor}, transparent 60%)`,
+            background: `radial-gradient(circle in oklch, ${glowColor}, transparent 60%)`,
             pointerEvents: 'none', zIndex: 1, opacity: 0,
             transition: 'opacity 180ms ease',
           }}

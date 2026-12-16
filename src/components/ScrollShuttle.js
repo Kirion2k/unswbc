@@ -64,7 +64,7 @@ export function trailRoute(distance, direction, { width, height }) {
 
 export function shuttleColour(worldY, layout) {
   const blend = smoothDock((worldY - (layout.heroBottom - layout.heroFade)) / Math.max(1, layout.heroFade));
-  return layout.dark ? '#ffffff' : `color-mix(in srgb, #ffffff ${(1 - blend) * 100}%, #1c3c6f)`;
+  return layout.dark ? '#ffffff' : `color-mix(in oklch, #ffffff ${(1 - blend) * 100}%, #1c3c6f)`;
 }
 
 export default function ScrollShuttle() {

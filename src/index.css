@@ -15,9 +15,9 @@ code {
 @import "~slick-carousel/slick/slick-theme.css";
 
 :root {
-  --unswbc-navy: #1c3c6f;
-  --unswbc-navy-dark: #123456;
-  --unswbc-bg: #f8f9fa;
+  --unswbc-navy: oklch(36.12% 0.0961 259.4);
+  --unswbc-navy-dark: oklch(31.92% 0.0725 251.2);
+  --unswbc-bg: oklch(98.16% 0.0017 247.8);
 }
 
 /* Better defaults */
@@ -33,56 +33,68 @@ img { max-width: 100%; display: block; }
 
 /* Semantic colours also cover controls implemented outside MUI. */
 :root {
-  --club-canvas: #f8f9fa;
-  --club-surface: #ffffff;
-  --club-text: #0f172a;
-  --club-muted: #475569;
-  --club-accent: #1c3c6f;
+  --club-canvas: oklch(98.16% 0.0017 247.8);
+  --club-surface: oklch(100% 0 0);
+  --club-text: oklch(20.77% 0.0398 265.8);
+  --club-muted: oklch(44.55% 0.0374 257.3);
+  --club-accent: oklch(36.12% 0.0961 259.4);
   --club-tint: rgba(28, 60, 111, 0.06);
   --club-line: rgba(28, 60, 111, 0.18);
   --club-nav: rgba(255, 255, 255, 0.78);
   --club-nav-scrolled: rgba(255, 255, 255, 0.86);
-  --club-feature: #edf3fb;
+  --club-feature: oklch(96.19% 0.0125 255.5);
   --club-section-tint: rgba(237,243,251,0.65);
-  --club-feature-accent: #dce8f8;
-  --club-action-ink: #ffffff;
-  --club-accent-hover: #123456;
+  --club-feature-accent: oklch(92.68% 0.0253 255.6);
+  --club-action-ink: oklch(100% 0 0);
+  --club-accent-hover: oklch(31.92% 0.0725 251.2);
+  --club-accent-line: color-mix(in oklch, var(--club-accent) 48%, transparent);
+  --club-accent-line-hover: color-mix(in oklch, var(--club-accent) 78%, transparent);
+  --club-carousel-mask: linear-gradient(90deg in oklch, transparent, black 15% 85%, transparent);
   --club-radius: 1.5rem;
+  --club-outer-radius: 2.25rem;
   --club-section-space: clamp(3rem, 6vw, 5rem);
   --club-section-gap: calc(var(--club-section-space) / 2);
   --club-heading-gap: clamp(1.5rem, 3vw, 2rem);
   --club-glass: rgba(255, 255, 255, 0.76);
   --club-glass-edge: rgba(255, 255, 255, 0.88);
-  --club-glass-sheen: linear-gradient(145deg, rgba(255,255,255,0.65), rgba(255,255,255,0.06) 48%, rgba(169,202,255,0.1));
+  --club-glass-sheen: linear-gradient(145deg in oklch, rgba(255,255,255,0.65), rgba(255,255,255,0.06) 48%, rgba(169,202,255,0.1));
   --club-glass-shadow: inset 0 1px 0 rgba(255,255,255,0.85), 0 10px 32px rgba(19,42,77,0.055);
   --club-glass-stroke: rgba(89,123,170,0.17);
-  --club-button-sheen: linear-gradient(160deg, rgba(255,255,255,.25), rgba(255,255,255,.035) 48%, rgba(169,202,255,.09));
+  --club-button-sheen: linear-gradient(160deg in oklch, rgba(255,255,255,.25), rgba(255,255,255,.035) 48%, rgba(169,202,255,.09));
   --club-button-shadow: inset 0 1px 0 rgba(255,255,255,.45), inset 0 -1px 0 rgba(15,30,55,.05), 0 3px 10px rgba(15,30,55,.07);
 }
 :root[data-theme='dark'] {
-  --club-canvas: #0c1422;
-  --club-surface: #162235;
-  --club-text: #edf3fc;
-  --club-muted: #b9c7dc;
-  --club-accent: #a9caff;
+  --club-canvas: oklch(19.12% 0.0311 261.1);
+  --club-surface: oklch(27% 0.041 258);
+  --club-text: oklch(96.22% 0.0137 258.3);
+  --club-muted: oklch(82.56% 0.0333 258.4);
+  --club-accent: oklch(83.36% 0.0829 259.8);
   --club-tint: rgba(169, 202, 255, 0.08);
   --club-line: rgba(169, 202, 255, 0.22);
   --club-nav: rgba(12, 20, 34, 0.76);
   --club-nav-scrolled: rgba(12, 20, 34, 0.86);
-  --club-feature: #0a1628;
-  --club-section-tint: rgba(10,22,40,0.65);
-  --club-feature-accent: #142d50;
-  --club-action-ink: #0c182b;
-  --club-accent-hover: #c6dcff;
-  --club-glass: rgba(22, 34, 53, 0.82);
+  --club-feature: oklch(30% 0.052 258);
+  --club-section-tint: oklch(26% 0.045 258 / 0.65);
+  --club-feature-accent: oklch(29.74% 0.0710 257.2);
+  --club-action-ink: oklch(20.90% 0.0417 259.2);
+  --club-accent-hover: oklch(88.95% 0.0539 259.7);
+  --club-glass: oklch(28% 0.041 258 / 0.94);
   --club-glass-edge: rgba(190,216,255,0.2);
-  --club-glass-sheen: linear-gradient(145deg, rgba(190,216,255,0.1), rgba(190,216,255,0.015) 48%, rgba(62,100,155,0.12));
-  --club-glass-shadow: inset 0 1px 0 rgba(210,230,255,0.1), 0 10px 32px rgba(0,0,0,0.13);
+  --club-glass-sheen: linear-gradient(145deg in oklch, rgba(190,216,255,0.1), rgba(190,216,255,0.015) 48%, rgba(62,100,155,0.12));
+  --club-glass-shadow: inset 0 1px 0 rgba(210,230,255,0.1), inset 0 0 0 1px rgb(190 216 255 / 0.04);
   --club-glass-stroke: rgba(169,202,255,0.18);
-  --club-button-shadow: inset 0 1px 0 rgba(225,239,255,.2), inset 0 -1px 0 rgba(0,0,0,.12), 0 3px 10px rgba(0,0,0,.12);
+  --club-button-shadow: inset 0 1px 0 rgba(225,239,255,.2), inset 0 -1px 0 rgba(0,0,0,.12), inset 0 0 0 1px rgb(190 216 255 / 0.06);
 }
 html { background: var(--club-canvas); }
-::selection { background: #a9caff; color: #0c182b; }
+::selection { background: oklch(83.36% 0.0829 259.8); color: oklch(20.90% 0.0417 259.2); }
+
+/* Inset panels inherit the radius computed at their padded container. */
+.club-inset-card {
+  --club-inner-radius: max(0px, calc(var(--club-outer-radius) - var(--card-padding)));
+}
+
+/* Use only for white-backed product photography on light surfaces. */
+:root:not([data-theme='dark']) img[data-white-background-product] { mix-blend-mode: multiply; }
 
 /* Respect visitors who prefer opaque controls and surfaces. */
 @media (prefers-reduced-transparency: reduce) {
@@ -106,7 +118,7 @@ html { background: var(--club-canvas); }
 
 /* Blend photo and video heroes into the current page theme. */
 [data-page-hero] {
-  --hero-fade-height: clamp(7rem, 22svh, 15rem);
+  --hero-fade-height: clamp(7rem, 22dvh, 15rem);
   isolation: isolate;
   padding-bottom: var(--hero-fade-height);
 }
@@ -115,15 +127,15 @@ html { background: var(--club-canvas); }
   position: absolute;
   inset: auto 0 0;
   height: var(--hero-fade-height);
-  background: linear-gradient(to bottom, transparent, var(--club-canvas));
+  background: linear-gradient(to bottom in oklch, transparent, var(--club-canvas));
   pointer-events: none;
   z-index: 0;
 }
 :root:not([data-theme='dark']) [data-page-hero] {
-  --hero-fade-height: clamp(10rem, 36svh, 26rem);
+  --hero-fade-height: clamp(10rem, 36dvh, 26rem);
 }
 :root:not([data-theme='dark']) [data-page-hero]::after {
-  background: linear-gradient(to bottom,
+  background: linear-gradient(to bottom in oklch,
     rgba(167, 196, 232, 0),
     rgba(167, 196, 232, 0.08) 15%,
     rgba(184, 207, 235, 0.35) 35%,
@@ -136,12 +148,20 @@ html { background: var(--club-canvas); }
   box-shadow: 0 -3px var(--club-canvas);
 }
 [data-court-background] {
-  mask-image: linear-gradient(to bottom, transparent, black 6rem);
-  -webkit-mask-image: linear-gradient(to bottom, transparent, black 6rem);
+  mask-image: linear-gradient(to bottom in oklch, transparent, black 6rem);
+  -webkit-mask-image: linear-gradient(to bottom in oklch, transparent, black 6rem);
 }
 
 /* The shuttle can detach without moving either logo's wordmark. */
 [data-header-logo], [data-footer-logo] {
-  -webkit-mask-image: linear-gradient(to right, rgba(0,0,0,var(--logo-shuttle-opacity,1)) 0%, rgba(0,0,0,var(--logo-shuttle-opacity,1)) 24%, #000 24.1%, #000 100%);
-  mask-image: linear-gradient(to right, rgba(0,0,0,var(--logo-shuttle-opacity,1)) 0%, rgba(0,0,0,var(--logo-shuttle-opacity,1)) 24%, #000 24.1%, #000 100%);
+  -webkit-mask-image: linear-gradient(to right in oklch, rgba(0,0,0,var(--logo-shuttle-opacity,1)) 0%, rgba(0,0,0,var(--logo-shuttle-opacity,1)) 24%, oklch(0% 0 0) 24.1%, oklch(0% 0 0) 100%);
+  mask-image: linear-gradient(to right in oklch, rgba(0,0,0,var(--logo-shuttle-opacity,1)) 0%, rgba(0,0,0,var(--logo-shuttle-opacity,1)) 24%, oklch(0% 0 0) 24.1%, oklch(0% 0 0) 100%);
+}
+
+.club-icon-swap { display: inline-grid; place-items: center; }
+.club-icon-swap > span { grid-area: 1 / 1; display: flex; }
+.club-icon-swap > [data-visible="false"] { opacity: 0; }
+@media (prefers-reduced-motion: no-preference) {
+  .club-icon-swap > span { transition: opacity 160ms ease, filter 160ms ease; }
+  .club-icon-swap > [data-visible="false"] { filter: blur(4px); }
 }

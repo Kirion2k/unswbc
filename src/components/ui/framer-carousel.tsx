@@ -1,4 +1,5 @@
 'use client';
+import { IconSwap } from './icon-swap';
 import * as React from 'react';
 import { motion, useMotionValue, animate, useInView, useReducedMotion } from 'framer-motion';
 import { ChevronLeft, ChevronRight, Pause, Play } from 'lucide-react';
@@ -51,18 +52,20 @@ export function FramerCarousel({ items, label = 'Image slideshow', interval = 35
   return <div ref={containerRef} role="region" aria-roledescription="carousel" aria-label={label} data-championship-carousel className="club-framer-carousel"
     onMouseEnter={() => setHovered(true)} onMouseLeave={() => setHovered(false)}
     onFocusCapture={() => setFocused(true)} onBlurCapture={event => { if (!event.currentTarget.contains(event.relatedTarget as Node | null)) setFocused(false); }}>
-    <motion.div className="club-framer-track" style={{ x }} onPanEnd={(_, info) => { if (Math.abs(info.offset.x) > 45) next(info.offset.x < 0 ? 1 : -1); }}>
-      {items.map((item, i) => <div key={item.id} role="group" aria-roledescription="slide" aria-label={`${i + 1} of ${items.length}: ${item.id}`} aria-hidden={current !== i} className="club-framer-slide">
-        <img src={item.url} alt={item.alt} loading="lazy" decoding="async" draggable={false} style={{ objectPosition: item.position || 'center' }} />
-      </div>)}
-    </motion.div>
+    <div className="club-framer-viewport">
+      <motion.div className="club-framer-track" style={{ x }} onPanEnd={(_, info) => { if (Math.abs(info.offset.x) > 45) next(info.offset.x < 0 ? 1 : -1); }}>
+        {items.map((item, i) => <div key={item.id} role="group" aria-roledescription="slide" aria-label={`${i + 1} of ${items.length}: ${item.id}`} aria-hidden={current !== i} className="club-framer-slide">
+          <img src={item.url} alt={item.alt} loading="lazy" decoding="async" draggable={false} style={{ objectPosition: item.position || 'center' }} />
+        </div>)}
+      </motion.div>
+    </div>
     <div className="club-framer-shade" aria-hidden="true" />
     <p className="club-framer-caption" aria-live={playing ? 'off' : 'polite'}>{items[current].title}</p>
     {items.length > 1 && <>
       <button type="button" className="club-framer-arrow is-previous" aria-label="Previous winners" onClick={() => next(-1)}><ChevronLeft size={20} aria-hidden="true" /></button>
       <button type="button" className="club-framer-arrow is-next" aria-label="Next winners" onClick={() => next(1)}><ChevronRight size={20} aria-hidden="true" /></button>
       <div className="club-framer-dots">{items.map((item, i) => <button type="button" key={item.id} aria-label={`Show ${item.id} winners`} aria-current={current === i ? 'true' : undefined} onClick={() => setIndex(i)}><span /></button>)}</div>
-      {!reduced && <button type="button" className="club-framer-pause" aria-label={paused ? 'Play winners slideshow' : 'Pause winners slideshow'} onClick={() => setPaused(value => !value)}>{paused ? <Play size={14} aria-hidden="true" /> : <Pause size={14} aria-hidden="true" />}</button>}
+      {!reduced && <button type="button" className="club-framer-pause" aria-label={paused ? 'Play winners slideshow' : 'Pause winners slideshow'} onClick={() => setPaused(value => !value)}><IconSwap active={paused}><Pause size={14} aria-hidden="true" /><Play size={14} aria-hidden="true" /></IconSwap></button>}
     </>}
   </div>;
 }

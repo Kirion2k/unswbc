@@ -175,10 +175,12 @@ function SessionsPage() {
         <SectionHeading overline="New here" align="center" title="Where to find us" sx={{ mb: 'var(--club-heading-gap)' }} />
         <Grid container spacing={{ xs: 2, md: 3 }} alignItems="stretch">
           <Grid item xs={12} md={7}>
-            <Card sx={{ height: '100%' }}>
+            <Card sx={{ height: '100%', borderRadius: 'var(--club-outer-radius)' }}>
               <CardContent
+                className="club-inset-card"
                 sx={{
-                  p: { xs: 3, md: 4 },
+                  '--card-padding': { xs: '1.5rem', md: '2rem' },
+                  p: 'var(--card-padding)',
                   height: '100%',
                   display: 'flex',
                   flexDirection: 'column',
@@ -240,7 +242,7 @@ function SessionsPage() {
                         sx={{
                           mt: 1.5,
                           p: 2,
-                          borderRadius: 3,
+                          borderRadius: 'var(--club-inner-radius)',
                           bgcolor: 'var(--club-tint)',
                           border: '1px solid var(--club-line)',
                         }}
@@ -258,10 +260,12 @@ function SessionsPage() {
           </Grid>
 
           <Grid item xs={12} md={5}>
-            <Card sx={{ height: '100%' }}>
+            <Card sx={{ height: '100%', borderRadius: 'var(--club-outer-radius)' }}>
               <CardContent
+                className="club-inset-card"
                 sx={{
-                  p: { xs: 3, md: 4 },
+                  '--card-padding': { xs: '1.5rem', md: '2rem' },
+                  p: 'var(--card-padding)',
                   height: '100%',
                   display: 'flex',
                   flexDirection: 'column',
@@ -278,7 +282,7 @@ function SessionsPage() {
                   sx={{
                     mt: 2,
                     width: '100%',
-                    borderRadius: 3,
+                    borderRadius: 'var(--club-inner-radius)',
                     overflow: 'hidden',
                     border: '1px solid var(--club-line)',
                     bgcolor: 'var(--club-tint)',
@@ -316,8 +320,8 @@ function SessionsPage() {
           Note: memberships reset each year on 1 Feb.
         </Typography>
 
-        <Card sx={{ overflow: 'hidden' }}>
-          <CardContent sx={{ p: { xs: 2.5, md: 4 } }}>
+        <Card sx={{ overflow: 'hidden', borderRadius: 'var(--club-outer-radius)' }}>
+          <CardContent className="club-inset-card" sx={{ '--card-padding': { xs: '1.25rem', md: '2rem' }, p: 'var(--card-padding)' }}>
             {/* Desktop header */}
             <Grid container spacing={2} sx={{ display: { xs: 'none', md: 'flex' }, mb: 2 }}>
               <Grid item md={3}>
@@ -348,7 +352,7 @@ function SessionsPage() {
                         { label: 'General public', price: t.public },
                       ].map((item) => (
                         <Grid item xs={4} key={item.label}>
-                          <Box sx={{ p: 1.5, borderRadius: 3, bgcolor: 'var(--club-tint)', textAlign: 'center' }}>
+                          <Box sx={{ p: 1.5, borderRadius: 'var(--club-inner-radius)', bgcolor: 'var(--club-tint)', textAlign: 'center' }}>
                             <Typography variant="caption" sx={{ fontWeight: 800, color: 'var(--club-accent)', display: 'block', mb: 0.5 }}>
                               {item.label}
                             </Typography>
@@ -371,7 +375,7 @@ function SessionsPage() {
                     </Grid>
                     {[t.student, t.staff, t.public].map((price, i) => (
                       <Grid item md={3} key={i}>
-                        <Box sx={{ p: 2, borderRadius: 3, bgcolor: 'var(--club-tint)', textAlign: 'center' }}>
+                        <Box sx={{ p: 2, borderRadius: 'var(--club-inner-radius)', bgcolor: 'var(--club-tint)', textAlign: 'center' }}>
                           <Typography sx={{ fontWeight: 900, fontSize: '1.15rem', color: 'var(--club-text)' }}>
                             {price}
                           </Typography>
@@ -432,8 +436,8 @@ function SessionsPage() {
         <ScrollReveal>
           <TiltCard
             sx={{
-              borderLeft: '4px solid #1c3c6f',
-              borderRadius: 3,
+              borderLeft: '4px solid var(--club-accent-line-hover)',
+              borderRadius: 'var(--club-radius)',
               overflow: 'hidden',
             }}
           >

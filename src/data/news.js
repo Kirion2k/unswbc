@@ -83,7 +83,7 @@ export const newsItems = [
 ];
 
 export const categoryMeta = {
-  announcement: { label: 'Announcement', color: '#1c3c6f', bg: 'rgba(28,60,111,0.10)' },
-  result:       { label: 'Result',       color: '#15622a', bg: 'rgba(21,98,42,0.10)'  },
-  event:        { label: 'Event',        color: '#7c3200', bg: 'rgba(124,50,0,0.10)'  },
+  announcement: { label: 'Announcement', color: 'oklch(36.12% 0.0961 259.4)', bg: 'rgba(28,60,111,0.10)' },
+  result:       { label: 'Result',       color: 'oklch(43.71% 0.1144 148.0)', bg: 'rgba(21,98,42,0.10)'  },
+  event:        { label: 'Event',        color: 'oklch(41.47% 0.1159 46.4)', bg: 'rgba(124,50,0,0.10)'  },
 };

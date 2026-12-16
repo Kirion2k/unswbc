@@ -19,12 +19,12 @@ export default function ClubWelcome() {
         <h3 id="club-welcome-title">A badminton club built on <span>community.</span></h3>
         <p>UNSW Badminton Club is a welcoming space for anyone who loves badminton, whether you are picking up a racket for the first time, coming along with friends for social games, or training with competitive goals.</p>
       </motion.div>
-      <Link to="/sessions" className="club-welcome-link">Find your next session<ArrowUpRight size={19} aria-hidden="true" /></Link>
+      <Link to="/sessions" className="club-welcome-link">Find your next session<ArrowUpRight strokeWidth={2.25} size={19} aria-hidden="true" /></Link>
     </div>
     <div className="club-welcome-details">
       {details.map(({ title, text, Icon }, index) => <motion.div key={title} className="club-welcome-detail"
         variants={{ visible: { opacity: [reduced ? 1 : .65, 1], x: [reduced ? 0 : 12, 0], transition: { duration: reduced ? 0 : .45, delay: reduced ? 0 : .1 + index * .08 } } }}>
-        <span className="club-welcome-icon"><Icon size={22} strokeWidth={1.6} aria-hidden="true" /></span>
+        <span className="club-welcome-icon"><Icon size={22} strokeWidth={2.25} aria-hidden="true" /></span>
         <div><h4>{title}</h4><p>{text}</p></div>
       </motion.div>)}
     </div>

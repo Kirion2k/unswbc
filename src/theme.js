@@ -1,8 +1,8 @@
 import { createTheme } from '@mui/material/styles';
 
+// MUI v6 colour utilities require sRGB for primary and text colours (alpha, lighten and charts).
 const NAVY = '#1c3c6f';
 const NAVY_DARK = '#123456';
-const OFF_WHITE = '#f8f9fa';
 
 export const createClubTheme = (mode = 'light') => createTheme({
   // Keep spacing and typography in step as the desktop content grows.
@@ -15,8 +15,8 @@ export const createClubTheme = (mode = 'light') => createTheme({
       dark: mode === 'dark' ? '#c6dcff' : NAVY_DARK,
     },
     background: {
-      default: mode === 'dark' ? '#0c1422' : OFF_WHITE,
-      paper: mode === 'dark' ? '#162235' : '#ffffff',
+      default: 'var(--club-canvas)',
+      paper: 'var(--club-surface)',
     },
     text: {
       primary: mode === 'dark' ? '#edf3fc' : '#0f172a',
@@ -53,7 +53,7 @@ export const createClubTheme = (mode = 'light') => createTheme({
           '@media (min-width: 1200px)': { fontSize: '106.25%' },
         },
         body: {
-          backgroundColor: mode === 'dark' ? '#0c1422' : OFF_WHITE,
+          backgroundColor: 'var(--club-canvas)',
         },
       },
     },
@@ -103,15 +103,21 @@ export const createClubTheme = (mode = 'light') => createTheme({
       styleOverrides: {
         root: {
           border: '1px solid var(--club-glass-stroke)',
-          backgroundColor: 'color-mix(in srgb, currentColor 7%, transparent)',
+          backgroundColor: 'color-mix(in oklch, currentColor 7%, transparent)',
           backgroundImage: 'var(--club-button-sheen)',
           boxShadow: 'var(--club-button-shadow)',
           transition: 'background-color 180ms ease, border-color 180ms ease',
-          '&:hover': { backgroundColor: 'color-mix(in srgb, currentColor 12%, transparent)', backgroundImage: 'var(--club-button-sheen)' },
+          '&:hover': { backgroundColor: 'color-mix(in oklch, currentColor 12%, transparent)', backgroundImage: 'var(--club-button-sheen)' },
           '&.Mui-focusVisible': { outline: '2px solid currentColor', outlineOffset: 3 },
           '&.Mui-disabled': { backgroundImage: 'none', boxShadow: 'none' },
         },
       },
+    },
+    MuiTableCell: {
+      styleOverrides: { root: { borderBottomColor: 'var(--club-line)' } },
+    },
+    MuiDialog: {
+      styleOverrides: { paper: mode === 'dark' ? { backgroundColor: 'var(--club-feature)', boxShadow: 'none' } : {} },
     },
     MuiCard: {
       styleOverrides: {

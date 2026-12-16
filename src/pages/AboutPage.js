@@ -92,7 +92,7 @@ function AboutPage() {
                                   height: 8,
                                   width: 8,
                                   borderRadius: 999,
-                                  bgcolor: '#1c3c6f',
+                                  bgcolor: 'oklch(36.12% 0.0961 259.4)',
                                   opacity: 0.85,
                                   flex: '0 0 auto',
                                 }}

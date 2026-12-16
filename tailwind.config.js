@@ -8,10 +8,10 @@ module.exports = {
     extend: {
       colors: Object.fromEntries(['background', 'foreground', 'border', 'input', 'ring', 'primary', 'secondary', 'muted', 'accent', 'destructive', 'popover', 'card'].map(name => [name,
         ['background', 'foreground', 'border', 'input', 'ring'].includes(name)
-          ? `hsl(var(--${name}) / <alpha-value>)`
-          : { DEFAULT: `hsl(var(--${name}) / <alpha-value>)`, foreground: `hsl(var(--${name}-foreground) / <alpha-value>)` }
+          ? `var(--${name})`
+          : { DEFAULT: `var(--${name})`, foreground: `var(--${name}-foreground)` }
       ])),
-      maskImage: { 'radial-gradient': 'radial-gradient(var(--tw-gradient-stops))' },
+      maskImage: { 'radial-gradient': 'radial-gradient(in oklch, var(--tw-gradient-stops))' },
       borderRadius: { lg: 'var(--club-radius)', md: '0.875rem', sm: '0.5rem' },
     },
   },

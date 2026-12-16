@@ -136,7 +136,7 @@ function PhotoGalleryPage() {
                   style={{
                     position: 'absolute',
                     inset: 0,
-                    background: 'linear-gradient(to top, rgba(2,6,23,0.72) 0%, rgba(2,6,23,0.08) 60%, transparent 100%)',
+                    background: 'linear-gradient(to top in oklch, rgba(2,6,23,0.72) 0%, rgba(2,6,23,0.08) 60%, transparent 100%)',
                     display: 'flex',
                     alignItems: 'flex-end',
                     padding: '16px',
@@ -159,7 +159,7 @@ function PhotoGalleryPage() {
                           width: 10,
                           height: 10,
                           borderRadius: '50%',
-                          border: '2px solid white',
+                          border: '2px solid rgb(255 255 255 / 0.9)',
                         }}
                       />
                     </Box>
@@ -216,7 +216,7 @@ function PhotoGalleryPage() {
                 transition={{ duration: 0.3, ease: [0.25, 0.1, 0.25, 1] }}
                 style={{
                   maxWidth: '88vw',
-                  maxHeight: '82vh',
+                  maxHeight: '82dvh',
                   objectFit: 'contain',
                   borderRadius: 10,
                   boxShadow: '0 32px 80px rgba(0,0,0,0.6)',

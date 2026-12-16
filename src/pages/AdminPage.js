@@ -1,4 +1,5 @@
 // Private analytics + observability dashboard. Data comes from netlify/functions/stats.js (ADMIN_TOKEN-gated).
+import { IconSwap } from '../components/ui/icon-swap';
 import React, { useCallback, useEffect, useRef, useState } from 'react';
 import {
   Alert, Box, Button, Card, CardContent, Chip, CircularProgress, Container, Grid, IconButton, MenuItem, Stack, Tab, Table, TableBody,
@@ -154,7 +155,7 @@ function SloCard({ slo, target, good, total }) {
   const budget = sli == null ? null : 1 - (1 - sli) / (1 - target);
   const met = sli != null && sli >= target;
   return (
-    <Card variant="outlined" sx={{ height: '100%', borderColor: sli == null ? undefined : met ? 'success.main' : 'error.main' }}>
+    <Card variant="outlined" sx={{ height: '100%', borderColor: sli == null ? undefined : (theme) => alpha(theme.palette[met ? 'success' : 'error'].main, 0.6) }}>
       <CardContent>
         <Typography variant="body2" color="text.secondary">{SLO_LABELS[slo] || slo}</Typography>
         <Typography variant="h5" sx={{ my: 0.5 }}>{pct(sli, 2)}</Typography>
@@ -433,7 +434,7 @@ function VisitRow({ v, open, onToggle }) {
       <TableRow hover onClick={onToggle} sx={{ cursor: 'pointer', '& > td': { borderBottom: open ? 'none' : undefined } }}>
         <TableCell padding="checkbox">
           <IconButton size="small" aria-label={open ? 'Hide visit details' : 'Show visit details'} aria-expanded={open}>
-            {open ? <KeyboardArrowUp fontSize="small" /> : <KeyboardArrowDown fontSize="small" />}
+            <IconSwap active={open}><KeyboardArrowDown fontSize="small" /><KeyboardArrowUp fontSize="small" /></IconSwap>
           </IconButton>
         </TableCell>
         <TableCell sx={{ whiteSpace: 'nowrap' }}>
